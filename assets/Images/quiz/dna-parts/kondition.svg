@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+<title id="title">Kondition</title>
+<defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.5"/></filter></defs>
+<g fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<g opacity=".65" filter="url(#glow)"><circle cx="32" cy="32" r="26"/><polyline points="19,25 24,22 29,23 34,26 39,26 45,22"/><polyline points="19,33 24,30 29,31 34,34 39,34 45,30"/><polyline points="19,41 24,38 29,39 34,42 39,42 45,38"/></g>
+<circle cx="32" cy="32" r="26" fill="#080d19" fill-opacity=".55"/><polyline points="19,25 24,22 29,23 34,26 39,26 45,22"/><polyline points="19,33 24,30 29,31 34,34 39,34 45,30"/><polyline points="19,41 24,38 29,39 34,42 39,42 45,38"/></g></svg>

@@ -1,0 +1,3478 @@
+﻿<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FootballIQ — Dit Resultat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    a { color: inherit; text-decoration: none; }
+
+    :root {
+      --accent: #ff6a00;
+      --accent2: #ff8c00;
+      --purple: #8b5cf6;
+      --bg: #0b0f1a;
+      --surface: #12121a;
+      --surface2: #1a1a26;
+      --card-bg: #0b0b12;
+      --text: #f0f0f5;
+      --muted: #888;
+      --border: rgba(255,255,255,0.07);
+      --font-b: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-d: 'Barlow Condensed', 'Arial Narrow', Arial, Impact, sans-serif;
+    }
+    body.light {
+      --bg: #f7f7f7;
+      --surface: #ffffff;
+      --surface2: #f0f0f0;
+      --text: #1a1a22;
+      --muted: #606070;
+      --border: rgba(0,0,0,0.08);
+    }
+    body.light nav { background: rgba(247,247,247,0.40); border-color: rgba(255,255,255,0.15); }
+    body.light .nav-link { color: rgba(0,0,0,0.55); }
+    body.light .nav-link:hover { color: #1a1a22; background: rgba(0,0,0,0.05); }
+    body.light .nav-hamburger { background: rgba(0,0,0,0.06); border-color: rgba(0,0,0,0.12); }
+    body.light .nav-hamburger span { background: #1a1a22; }
+    body.light .nav-drawer { background: rgba(247,247,247,0.97); border-color: rgba(0,0,0,0.10); }
+    body.light .theme-toggle { border-color: rgba(0,0,0,0.18); color: rgba(0,0,0,0.55); }
+    body.light .btn-back, body.light .btn-share-top { color: rgba(0,0,0,0.45); }
+    body.light .btn-back:hover, body.light .btn-share-top:hover { color: #1a1a22; }
+    body.light .level-section-label { color: #5b21b6; }
+    body.light .step-name { color: rgba(0,0,0,0.65); }
+    body.light .level-step.active .step-name { color: #ff6a00; }
+    body.light .level-step .shield-wrap path { fill: rgba(0,0,0,0.20); stroke: rgba(0,0,0,0.65); }
+    body.light .level-step.active .shield-wrap path { fill: #ff6a00; stroke: rgba(255,255,255,0.4); }
+    body.light .level-step.active .shield-wrap svg { filter: drop-shadow(0 0 6px rgba(255,106,0,0.5)); }
+    body.light .type-name { color: var(--text); }
+    body.light .type-desc,
+    body.light .type-desc *,
+    body.light .type-desc a,
+    body.light .type-desc span { color: var(--text) !important; }
+    body.light .rolemodel-text { color: rgba(0,0,0,0.45); }
+    body.light .btn-action { color: rgba(0,0,0,0.45); border-color: rgba(0,0,0,0.13); }
+    body.light .btn-action:hover { color: rgba(0,0,0,0.75); border-color: rgba(0,0,0,0.25); }
+    .match-quality-note { font-size:12px; color:rgba(255,255,255,0.65); margin-top:10px; font-style:italic; line-height:1.6; }
+    body.light .match-quality-note { color:rgba(0,0,0,0.52); }
+
+    body {
+      background: var(--bg);
+      font-family: var(--font-b);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 10px; left: 12px; right: 12px; z-index: 1000;
+      background: rgba(11,15,26,0.28); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 16px;
+      padding: 0 1.5rem; display: flex; align-items: center; gap: 1rem; height: 52px;
+    }
+    .nav-logo { display:flex; align-items:center; gap:9px; cursor:pointer; flex-shrink:0; }
+    .nav-logo-icon { width:30px; height:30px; flex-shrink:0; }
+    .nav-logo-text { display:flex; flex-direction:column; line-height:1; }
+    .nav-logo-top { font-family:var(--font-d); font-size:15px; font-weight:900; color:var(--text); letter-spacing:1px; text-transform:uppercase; }
+    .nav-logo-bottom { font-family:var(--font-d); font-size:8px; font-weight:700; color:var(--accent); letter-spacing:3px; text-transform:uppercase; }
+    .nav-links { display:flex; align-items:center; gap:4px; margin-left:auto; }
+    .nav-link { padding:7px 16px; border-radius:99px; font-size:13px; font-weight:500; cursor:pointer; border:none; background:transparent; color:rgba(255,255,255,0.45); transition:all 0.2s; font-family:var(--font-b); white-space:nowrap; }
+    .nav-link:hover { color:#fff; background:rgba(255,255,255,0.06); }
+    .nav-link.active { background:var(--accent); color:#fff; }
+    .theme-toggle { padding:5px 12px; border-radius:99px; font-size:12px; cursor:pointer; border:0.5px solid rgba(255,255,255,0.12); background:transparent; color:rgba(255,255,255,0.45); font-family:var(--font-b); }
+    .theme-icon-btn { width:40px; height:40px; min-width:40px; border-radius:50%; border:0.5px solid rgba(255,255,255,0.15); background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:18px; line-height:1; color:rgba(255,255,255,0.75); transition:background 0.2s,border-color 0.2s; flex-shrink:0; padding:0; }
+    .theme-icon-btn:hover { background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.35); }
+    body.light .theme-icon-btn { border-color:rgba(0,0,0,0.15); color:rgba(0,0,0,0.6); }
+    body.light .theme-icon-btn:hover { background:rgba(0,0,0,0.06); border-color:rgba(0,0,0,0.25); }
+    .nav-hamburger { display:none; flex-direction:column; justify-content:center; gap:5px; width:36px; height:36px; background:rgba(255,255,255,0.05); border:0.5px solid rgba(255,255,255,0.1); border-radius:8px; cursor:pointer; padding:7px; margin-left:auto; }
+    .nav-hamburger span { display:block; height:2px; background:#fff; border-radius:2px; transition:all 0.25s; }
+    .nav-hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity:0; }
+    .nav-hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+    .nav-drawer { display:none; position:fixed; top:62px; left:12px; right:12px; background:rgba(11,15,26,0.96); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border:0.5px solid rgba(255,255,255,0.10); border-top:none; border-radius:0 0 16px 16px; padding:1rem; z-index:99; flex-direction:column; gap:6px; box-shadow:0 8px 32px rgba(0,0,0,0.5); }
+    .nav-drawer.open { display:flex; }
+    .nav-drawer .nav-link { width:100%; text-align:left; padding:11px 14px; font-size:14px; border-radius:8px; }
+    @media (max-width:700px) { .nav-links { display:none; } .nav-hamburger { display:flex; } }
+
+    /* ── PAGE ── */
+    .page {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 0 16px 60px;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0 2px;
+    }
+    .btn-back, .btn-share-top {
+      display: flex; align-items: center; gap: 6px;
+      background: none; border: none; cursor: pointer;
+      font-family: var(--font-b); font-size: 13px;
+      color: rgba(255,255,255,0.45); transition: color 0.2s;
+    }
+    .btn-back:hover, .btn-share-top:hover { color: #fff; }
+
+    /* ── CARD ── */
+    .card-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 2px 0 0;
+      overflow: visible !important;
+      border-radius: 0 !important;
+    }
+
+    /* Outer glow — filter:drop-shadow follows the octagonal clip-path shape */
+    .card-glow-wrap {
+      display: flex;
+      overflow: visible !important;
+      border-radius: 0 !important;
+    }
+    .card-glow-wrap.tier-bronze {
+      filter: drop-shadow(0 0 18px rgba(255,106,0,0.75))
+              drop-shadow(0 0 45px rgba(255,106,0,0.35));
+    }
+    .card-glow-wrap.tier-silver {
+      filter: drop-shadow(0 0 16px rgba(168,168,184,0.55))
+              drop-shadow(0 0 40px rgba(168,168,184,0.22));
+    }
+    .card-glow-wrap.tier-gold {
+      filter: drop-shadow(0 0 18px rgba(201,168,0,0.7))
+              drop-shadow(0 0 45px rgba(201,168,0,0.28));
+    }
+    .card-glow-wrap.tier-elite {
+      filter: drop-shadow(0 0 18px rgba(123,47,255,0.75))
+              drop-shadow(0 0 45px rgba(123,47,255,0.35));
+    }
+    .card-glow-wrap.tier-legend {
+      filter: drop-shadow(0 0 18px rgba(255,215,0,0.75))
+              drop-shadow(0 0 45px rgba(255,215,0,0.35));
+    }
+
+    /* ── CARD CLIP + BORDER CARRIER ── */
+    /* clip-path lives here so overflow:hidden clips everything inside cleanly */
+    .card-placeholder {
+      display: inline-block;
+      background: transparent;
+      padding: 2px;
+      clip-path: polygon(50% 0%, 61% 6%, 80% 6%, 95% 16%, 95% 30%, 100% 38%, 100% 62%, 95% 70%, 95% 84%, 80% 94%, 61% 94%, 50% 100%, 39% 94%, 20% 94%, 5% 84%, 5% 70%, 0% 62%, 0% 38%, 5% 16%, 20% 6%, 39% 6%);
+      overflow: hidden;
+      border-radius: 0 !important;
+    }
+    .card-placeholder.tier-bronze { background: transparent; }
+    .card-placeholder.tier-silver { background: #a8a8b8; }
+    .card-placeholder.tier-gold   { background: #c9a800; }
+    .card-placeholder.tier-elite  { background: #7b2fff; }
+    .card-placeholder.tier-legend { background: linear-gradient(160deg, #ffd700, #c9a800); }
+
+    /* Dark card interior */
+    .card-inner {
+      width: 284px;
+      position: relative;
+      overflow: hidden;
+      clip-path: polygon(50% 0%, 61% 6%, 80% 6%, 95% 16%, 95% 30%, 100% 38%, 100% 62%, 95% 70%, 95% 84%, 80% 94%, 61% 94%, 50% 100%, 39% 94%, 20% 94%, 5% 84%, 5% 70%, 0% 62%, 0% 38%, 5% 16%, 20% 6%, 39% 6%) !important;
+      display: flex;
+      flex-direction: column;
+      padding-top: 6px;
+      padding-bottom: 2px;
+      background-color: #0b0b12;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px),
+        repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(255,255,255,0.015) 8px, rgba(255,255,255,0.015) 9px);
+      background-size: 18px 18px, auto;
+      --accent: transparent;
+      --accent-glow-color: transparent;
+      --tier-stat-border: transparent;
+    }
+
+    /* ── TIER THEMES ── */
+    .card-inner.tier-bronze {
+      --accent: #ff6a00;
+      --accent-glow-color: rgba(255,106,0,0.38);
+      --tier-stat-border: rgba(255,106,0,0.3);
+      background-color: #0b0c0f;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px),
+        repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(255,255,255,0.015) 8px, rgba(255,255,255,0.015) 9px),
+        linear-gradient(170deg, #0d0a08 0%, #1a0d04 55%, #0d0a08 100%);
+      background-size: 18px 18px, auto, auto;
+    }
+    .card-inner.tier-silver {
+      --accent: #a8a8b8;
+      --accent-glow-color: rgba(168,168,184,0.28);
+      --tier-stat-border: rgba(168,168,184,0.3);
+      background-color: #0d0d12;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px),
+        repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(255,255,255,0.015) 8px, rgba(255,255,255,0.015) 9px),
+        linear-gradient(170deg, #0d0d12 0%, #1e1e28 55%, #0d0d12 100%);
+      background-size: 18px 18px, auto, auto;
+    }
+    .card-inner.tier-gold {
+      --accent: #c9a800;
+      --accent-glow-color: rgba(201,168,0,0.35);
+      --tier-stat-border: rgba(201,168,0,0.3);
+      background-color: #0c0a04;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px),
+        repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(255,255,255,0.015) 8px, rgba(255,255,255,0.015) 9px),
+        linear-gradient(170deg, #0c0a04 0%, #1e1800 55%, #0c0a04 100%);
+      background-size: 18px 18px, auto, auto;
+    }
+    .card-inner.tier-elite {
+      --accent: #9b5fff;
+      --accent-glow-color: rgba(123,47,255,0.35);
+      --tier-stat-border: rgba(123,47,255,0.3);
+      background-color: #08060f;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px),
+        repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(255,255,255,0.015) 8px, rgba(255,255,255,0.015) 9px),
+        linear-gradient(170deg, #08060f 0%, #140030 55%, #08060f 100%);
+      background-size: 18px 18px, auto, auto;
+    }
+    .card-inner.tier-legend {
+      --accent: #ffd700;
+      --accent-glow-color: rgba(255,215,0,0.35);
+      --tier-stat-border: rgba(255,215,0,0.3);
+      background-color: #0a0900;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px),
+        repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(255,255,255,0.015) 8px, rgba(255,255,255,0.015) 9px),
+        linear-gradient(170deg, #0a0900 0%, #1e1600 55%, #0a0900 100%);
+      background-size: 18px 18px, auto, auto;
+    }
+
+    .card-inner::before { display: none; clip-path: polygon(50% 0%, 61% 6%, 80% 6%, 95% 16%, 95% 30%, 100% 38%, 100% 62%, 95% 70%, 95% 84%, 80% 94%, 61% 94%, 50% 100%, 39% 94%, 20% 94%, 5% 84%, 5% 70%, 0% 62%, 0% 38%, 5% 16%, 20% 6%, 39% 6%) !important; }
+    /* Inner subtle white border */
+    .card-inner::after {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      clip-path: polygon(50% 0%, 61% 6%, 80% 6%, 95% 16%, 95% 30%, 100% 38%, 100% 62%, 95% 70%, 95% 84%, 80% 94%, 61% 94%, 50% 100%, 39% 94%, 20% 94%, 5% 84%, 5% 70%, 0% 62%, 0% 38%, 5% 16%, 20% 6%, 39% 6%) !important;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.08);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* OVR block */
+    .card-ovr-block {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 4;
+      line-height: 1;
+    }
+    .card-ovr {
+      font-family: var(--font-d);
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 0.88;
+      letter-spacing: -1px;
+    }
+    .card-ovr-lbl {
+      font-family: var(--font-d);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+    .card-pos {
+      font-family: var(--font-d);
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-top: 3px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Top-right icons */
+    .card-top-right {
+      position: absolute;
+      top: 16px;
+      right: 14px;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      align-items: flex-end;
+    }
+
+    /* Silhouette zone — height:auto so the SVG is never cropped */
+    .card-silhouette-zone {
+      position: relative;
+      flex: 0 0 auto;
+      height: auto;
+      overflow: visible;
+      margin-top: -8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-glow-radial {
+      display: block;
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 70% at 50% 58%, var(--accent-glow-color, rgba(255,106,0,0.32)), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .card-silhouette-wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-silhouette-zone svg,
+    .card-silhouette-zone img {
+      height: 105px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    /* Divider */
+    .card-divider {
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,106,0,0.55) 30%, rgba(255,106,0,0.55) 70%, transparent 100%);
+      margin: 0 10px;
+      flex-shrink: 0;
+    }
+
+    /* Name + tagline */
+    .card-name-section {
+      padding-top: 8px;
+      text-align: center;
+    }
+    .card-typename {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .player-emoji {
+      font-size: 20px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .player-name {
+      font-family: var(--font-d);
+      font-size: 18px;
+      font-weight: 900;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+    .card-tagline {
+      font-size: 8px;
+      color: var(--accent);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-align: center;
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Stats grid */
+    .card-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      padding: 5px 9px 0;
+    }
+    .card-stats-grid > div {
+      background: rgba(0,0,0,0.5);
+      border: 1px solid var(--tier-stat-border);
+      border-radius: 3px;
+      padding: 3px 4px 4px;
+      text-align: center;
+    }
+    .card-stat-lbl {
+      font-family: var(--font-d);
+      font-size: 10px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      margin-bottom: 1px;
+    }
+    .card-stat-val {
+      font-family: var(--font-d);
+      font-size: 28px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+    }
+
+    /* Level badge */
+    .card-level-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px auto 2px;
+      width: fit-content;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      padding: 5px 18px 5px 14px;
+      font-family: var(--font-d);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: transparent;
+      clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0% 50%);
+    }
+
+    .card-tier-badge {
+      display: block;
+      text-align: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 6px 16px;
+      border: 1px solid currentColor;
+      border-radius: 20px;
+      margin: 2px auto 8px;
+    }
+
+    /* ── PROGRESSION ── */
+    .level-section {
+      margin-top: 2px;
+      padding: 4px 0;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .level-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--purple);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .level-progression {
+      position: relative;
+      padding: 0 4px 4px;
+    }
+    .level-track {
+      position: absolute;
+      top: 20px;
+      left: 9%;
+      right: 9%;
+      height: 2px;
+      background: rgba(255,255,255,0.12);
+      z-index: 0;
+    }
+    .level-track-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #ff6a00, #ff8c00);
+      transition: width 0.7s ease;
+    }
+    .level-steps {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      z-index: 1;
+    }
+    .level-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      opacity: 0.78;
+      filter: grayscale(0.25);
+      transition: opacity 0.3s, filter 0.3s;
+    }
+    .level-step.active { opacity: 1; filter: none; }
+    .shield-wrap { width: 40px; height: 44px; display:flex; align-items:center; justify-content:center; overflow:visible; }
+    .shield-wrap svg { overflow: visible; }
+    .level-step.active .shield-wrap svg { filter: drop-shadow(0 0 6px rgba(255,106,0,0.5)); }
+    .step-name { font-size: 9px; font-weight: 700; color: rgba(255,255,255,0.70); margin-top: 4px; text-align: center; line-height: 1.2; white-space: nowrap; }
+    .level-step.active .step-name { color: #ff6a00; }
+    .step-desc { font-size: 8px; color: transparent; text-align: center; margin-top: 1px; white-space: nowrap; }
+    .level-step.active .step-desc { color: rgba(255,255,255,0.38); }
+
+    /* Shield bg/icon states */
+    .level-step .shield-wrap path { fill: rgba(255,255,255,0.25); stroke: rgba(255,255,255,0.70); }
+    .level-step.active .shield-wrap path { fill: #ff6a00; stroke: rgba(255,255,255,0.4); }
+    .level-step.active .shield-wrap text { fill: #fff; }
+    .level-step.active .shield-wrap circle { stroke: #fff; }
+    .level-step.active .shield-wrap circle:not([fill="none"]) { fill: #fff; }
+    .level-step.active .shield-wrap circle[fill="none"] { fill: none; }
+    .level-step.active .shield-wrap polygon { fill: #fff; stroke: #fff; }
+    .level-step.active .shield-wrap rect { fill: #fff; }
+
+    /* ── BOTTOM SECTION ── */
+    .bottom-section {
+      margin-top: 4px;
+      padding: 16px 16px 12px;
+      border: 1px solid rgba(255, 106, 0, 0.22);
+      border-radius: 16px;
+      background: rgba(10,13,24,0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    body.light .bottom-section {
+      background: rgba(247,247,250,0.82);
+      border-color: rgba(0,0,0,0.10);
+    }
+    .type-label {
+      display: none;
+      font-size: 11px; font-weight: 700; letter-spacing: 3px;
+      color: var(--purple); text-transform: uppercase; margin-bottom: 5px;
+    }
+    .type-row {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 4px;
+    }
+    .type-emoji { font-size: 26px; line-height: 1; }
+    .type-name {
+      font-family: var(--font-d);
+      font-size: 32px; font-weight: 900; color: #fff;
+      line-height: 1; letter-spacing: 0.03em;
+    }
+    .type-desc {
+      display: block !important;
+      font-size: 14px; line-height: 1.6; margin-bottom: 4px;
+      color: rgba(255,255,255,0.6) !important;
+    }
+    .type-desc, .type-desc *, .type-desc a, .type-desc span {
+      color: rgba(255,255,255,0.6) !important;
+      text-decoration: none !important;
+      background: none !important;
+    }
+    .desc-expand-btn {
+      display: block; background: none; border: none; padding: 2px 0 4px;
+      color: var(--purple); font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+      text-transform: uppercase; cursor: pointer; font-family: inherit;
+    }
+    .desc-expand-btn:hover { text-decoration: underline; }
+    body.light .desc-expand-btn { color: var(--purple); }
+
+    /* ── ARCHETYPE POPUP DIALOG ──────────────────────────────────────────────── */
+    body.dialog-open { overflow: hidden; }
+
+    .archetype-dialog {
+      border: none; padding: 0; outline: none;
+      /* Mobile: bottom sheet */
+      position: fixed;
+      top: auto; bottom: 0; left: 0; right: 0;
+      margin: 0;
+      width: 100%; max-width: 100%;
+      max-height: 85vh; overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 20px 20px 0 0;
+      background: rgba(10,13,24,0.92);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-top: 1px solid rgba(255,106,0,0.28);
+      color: #fff;
+    }
+    body.light .archetype-dialog {
+      background: rgba(247,247,250,0.95);
+      border-top-color: rgba(0,0,0,0.12);
+      color: #1a1a2e;
+    }
+    .archetype-dialog::backdrop {
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+    }
+    @media (min-width: 600px) {
+      .archetype-dialog {
+        top: 0; margin: auto;
+        width: 90%; max-width: 520px;
+        max-height: 80vh;
+        border-radius: 20px;
+        border: 1px solid rgba(255,106,0,0.28);
+      }
+      body.light .archetype-dialog { border-color: rgba(0,0,0,0.12); }
+    }
+
+    .archetype-dialog-inner {
+      position: relative;
+      padding: 52px 22px 28px;
+    }
+    .archetype-dialog-close {
+      position: absolute; top: 10px; right: 12px;
+      width: 44px; height: 44px;
+      border: none; border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      color: #fff; font-size: 18px; line-height: 44px;
+      text-align: center;
+      cursor: pointer; display: flex;
+      align-items: center; justify-content: center;
+      font-family: inherit;
+    }
+    body.light .archetype-dialog-close { background: rgba(0,0,0,0.08); color: #1a1a2e; }
+    .archetype-dialog-close:hover { background: rgba(255,255,255,0.22); }
+    body.light .archetype-dialog-close:hover { background: rgba(0,0,0,0.14); }
+
+    .archetype-dialog-type-row {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+    }
+    .archetype-dialog-emoji { font-size: 28px; line-height: 1; }
+    .archetype-dialog-name {
+      font-family: var(--font-d);
+      font-size: 28px; font-weight: 900;
+      color: #fff; line-height: 1; letter-spacing: 0.03em;
+    }
+    body.light .archetype-dialog-name { color: #1a1a2e; }
+    .archetype-dialog-desc {
+      font-size: 15px; line-height: 1.75;
+      color: rgba(255,255,255,0.82);
+      margin: 0;
+    }
+    body.light .archetype-dialog-desc { color: rgba(0,0,0,0.72); }
+
+    @keyframes _dlgSlideUp {
+      from { transform: translateY(100%); opacity: 0; }
+      to   { transform: translateY(0);   opacity: 1; }
+    }
+    @keyframes _dlgFadeIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to   { opacity: 1; transform: scale(1);    }
+    }
+    .archetype-dialog[open] {
+      animation: _dlgSlideUp 0.30s cubic-bezier(0.22,1,0.36,1);
+    }
+    @media (min-width: 600px) {
+      .archetype-dialog[open] { animation: _dlgFadeIn 0.20s ease; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .archetype-dialog[open] { animation: none; }
+    }
+    /* ── END DIALOG ─────────────────────────────────────────────────────────── */
+
+    /* Role models */
+    .rolemodel-row {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 2px;
+      flex-wrap: wrap;
+    }
+    .rolemodel-avatars { display: flex; gap: 12px; }
+    .rolemodel-avatar {
+      width: 78px; height: 78px; border-radius: 40%;
+      background: #0d0d1a;
+      border: 1.5px solid rgba(255,106,0,0.5);
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 0 12px rgba(100,40,160,0.4),
+                  0 0 6px rgba(255,106,0,0.25);
+    }
+    .avatar-lock {
+      position: absolute;
+      bottom: -5px; left: 50%; transform: translateX(-50%);
+      background: #0d0d1a;
+      border: 1px solid rgba(255,106,0,0.5);
+      border-radius: 50%;
+      width: 18px; height: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; line-height: 1;
+    }
+    .rolemodel-text { font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.4; }
+    .rolemodel-unlock {
+      background: none; border: none; color: var(--accent);
+      font-size: 13px; cursor: pointer; padding: 0;
+      font-family: inherit; font-weight: 600;
+    }
+
+    /* CTAs */
+    .cta-stack { display: flex; flex-direction: column; gap: 5px; padding-bottom: 16px; }
+    .btn-primary {
+      width: 100%; padding: 13px 20px;
+      background: var(--accent); color: #fff;
+      border: none; border-radius: 10px;
+      font-size: 16px; font-weight: 700; cursor: pointer;
+      font-family: var(--font-b); transition: background 0.15s; letter-spacing: 0.01em;
+    }
+    .btn-primary:hover { background: #e05000; }
+    .btn-secondary {
+      width: 100%; padding: 13px 20px;
+      background: transparent; color: #ff6a00;
+      border: 1.5px solid #ff6a00; border-radius: 10px;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+      font-family: var(--font-b);
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-secondary:hover { background: rgba(255,106,0,0.07); }
+
+    /* ── BELOW-FOLD ── */
+    .sep {
+      height: 1px; margin: 24px 0;
+      background: linear-gradient(90deg, transparent, rgba(255,107,26,0.22), transparent);
+    }
+
+    .dna-section {
+      background: #111827; border-radius: 16px;
+      border: 1px solid rgba(255,107,26,0.2); padding: 18px;
+    }
+    .section-label { font-size: 11px; font-weight: 700; letter-spacing: 3px; color: var(--purple); text-transform: uppercase; }
+    .section-sub { font-size: 13px; color: rgba(255,255,255,0.38); margin-top: 4px; margin-bottom: 18px; }
+    #radar-svg-wrap { width: 100%; margin: -20px 0; overflow: hidden; }
+    .dna-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+    .dna-card { background: #1F2937; border: 1px solid #374151; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 2px; }
+    .dna-val { font-size: 36px; font-weight: 900; line-height: 1; }
+    .dna-name { font-size: 12px; font-weight: 600; color: #fff; }
+    .dna-hint { font-size: 11px; color: rgba(255,255,255,0.38); }
+    .identity-wrap { margin-top: 20px; text-align: center; }
+    .identity-words { font-size: 17px; font-weight: 900; color: #fff; letter-spacing: 0.1em; text-transform: uppercase; }
+    .identity-text { font-size: 13px; color: rgba(255,255,255,0.38); line-height: 1.7; margin-top: 6px; }
+
+    .challenge-section { background: #fff; border: 1px solid #E5E7EB; border-left: 4px solid #10B981; border-radius: 16px; padding: 18px; }
+    .challenge-title { font-size: 17px; font-weight: 700; color: #111827; margin-bottom: 10px; }
+    .challenge-card { background: #111827; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; }
+    .challenge-card-text { font-size: 14px; font-weight: 600; color: #fff; }
+    .challenge-card-sub { font-size: 12px; color: rgba(255,255,255,0.38); margin-top: 3px; }
+    .xp-row { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+    .xp-badge { background: #D1FAE5; color: #065F46; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .progress-track { flex: 1; height: 6px; background: #E5E7EB; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: #10B981; border-radius: 999px; }
+    .progress-label { font-size: 12px; color: #6B7280; white-space: nowrap; }
+    .xp-note { font-size: 11px; color: #9CA3AF; margin-bottom: 12px; }
+    .btn-green { width: 100%; padding: 13px 20px; background: #10B981; color: #fff; border: none; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .login-hint { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 10px; font-size: 12px; color: #9CA3AF; }
+
+    .premium-section { background: #111827; border: 1px solid rgba(139,92,246,0.2); border-left: 3px solid var(--purple); border-radius: 16px; padding: 18px; }
+    .premium-title { font-size: 18px; font-weight: 900; color: #fff; margin-bottom: 5px; }
+    .premium-sub { font-size: 14px; color: rgba(255,255,255,0.38); line-height: 1.6; margin-bottom: 16px; }
+    .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 14px; margin-bottom: 18px; }
+    .feature-item { display: flex; align-items: flex-start; gap: 6px; font-size: 13px; color: rgba(255,255,255,0.5); }
+    .feature-item.highlight { color: #fff; font-weight: 600; }
+    .feature-check { color: var(--purple); font-weight: 700; font-size: 13px; flex-shrink: 0; line-height: 1.3; }
+    .premium-price { font-size: 28px; font-weight: 900; color: #fff; margin-bottom: 12px; }
+    .premium-price span { font-size: 15px; font-weight: 400; color: rgba(255,255,255,0.4); }
+    .btn-purple { width: 100%; padding: 13px 20px; background: var(--purple); color: #fff; border: none; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; margin-bottom: 7px; }
+    .btn-outlined-dark { width: 100%; padding: 11px 20px; background: transparent; color: rgba(255,255,255,0.4); border: 1.5px solid #374151; border-radius: 10px; font-size: 13px; cursor: pointer; font-family: inherit; }
+
+    .actions-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .btn-action { display: flex; flex-direction: column; align-items: center; gap: 5px; background: transparent; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 12px 8px; color: rgba(255,255,255,0.38); font-size: 12px; cursor: pointer; font-family: inherit; }
+    .btn-action svg { display: block; }
+
+    p { color: rgba(255,255,255,0.6); }
+
+    /* ── RESPONSIVE ──────────────────────────────────────────────────────────── */
+    html  { max-width: 100%; overflow-x: hidden; }
+    body  { max-width: 100%; overflow-x: clip; } /* clip skaber ikke scroll-container; iOS scroll bevares */
+
+    /* ── Tablet ≤ 900px ── */
+    @media (max-width: 900px) {
+      .page { max-width: 100%; }
+    }
+
+    /* ── Mobile ≤ 640px ── */
+    @media (max-width: 640px) {
+      .page { padding: 0 16px 60px; }
+
+      /* Card: scale width to viewport, keep proportions */
+      .player-card { width: min(300px, 88vw); }
+      .card-name-row   { margin-bottom: 2px; }
+      .card-tagline    { margin-bottom: 4px; }
+      .card-stats-grid { gap: 2px; }
+      .card-stat-val   { font-size: 20px; }
+
+      /* OVR: slightly smaller so it doesn't crowd the top */
+      .card-ovr { font-size: 44px; }
+
+      /* Kompakt lodret spacing + negativ margin trækker DIT NIVEAU op
+         forbi SVG'ens dekorative bundzone (~81px under frame-rektanglet) */
+      .result-scene { padding-bottom: 20px; margin-bottom: 0; }
+
+      /* Progression: allow horizontal scroll inside section only */
+      .level-section {
+        overflow: hidden;
+        margin-top: 0;
+        padding: 0;
+        position: relative;
+        z-index: 2;
+      }
+      .level-section-label { margin-bottom: 2px; }
+      .level-progression {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 0;
+      }
+      .level-steps { min-width: 300px; }
+      /* Hide invisible step-desc — still occupies layout width, causes crowding */
+      .step-desc { display: none !important; }
+
+      /* Bottom section mobile */
+      .bottom-section  { margin-top: 22px; padding: 2px 14px 2px; }
+
+      /* Hide eyebrow label */
+      .type-label      { display: none; }
+
+      /* Title: emoji + name on one line */
+      .type-row        { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; margin-bottom: 0; }
+      .type-name       { font-size: 24px; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+      /* Description */
+      .type-desc       { margin-bottom: 2px; font-size: 13px; }
+
+      /* Role model row: 2-col grid — avatars left, text right */
+      .rolemodel-row {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 0;
+      }
+      .rolemodel-avatars   { display: flex; gap: 6px; }
+      .rolemodel-avatar    { width: 44px; height: 44px; }
+      .rolemodel-avatar svg { width: 22px !important; height: 28px !important; }
+      .avatar-lock         { width: 14px; height: 14px; font-size: 7px; bottom: -4px; }
+
+      /* CTAs */
+      .cta-stack       { margin-top: 0; gap: 5px; padding-bottom: 4px; }
+      .btn-primary     { width: 100%; min-height: 48px; padding-top: 13px; padding-bottom: 13px; }
+      .btn-secondary   { width: 100%; min-height: 48px; padding-top: 11px; padding-bottom: 11px; }
+      .btn-green       { min-height: 48px; }
+      .btn-purple      { min-height: 48px; }
+
+      /* Extra bottom room so buttons clear viewport edge */
+      .page            { padding-bottom: 80px; }
+    }
+
+    /* ── Small mobile ≤ 599px ── */
+    @media (max-width: 599px) {
+      .page { padding: 0 12px 60px; }
+
+      /* Card scales tighter */
+      .player-card { width: min(300px, 92vw); }
+      /* Single-scale the entire card (fonts, SVG, content all shrink together) */
+      .card-wrapper       { transform: scale(0.82); transform-origin: top center; margin-bottom: calc(-20vw); }
+      /* Keep hover proportional so card doesn't jump to full size on hover */
+      .card-wrapper:hover { transform: translateY(-3px) scale(0.833); }
+      /* Tighten gap between NLA heading and card top, bring level shields closer */
+      .result-scene       { padding-top: 2px; padding-bottom: 12px; }
+
+      /* OVR + card text — values before transform scaling */
+      .card-ovr      { font-size: 40px; }
+      .player-name   { font-size: 22px; }
+      .card-stat-val { font-size: 22px; }
+      .card-tagline  { font-size: 9px; letter-spacing: 1.5px; }
+      .card-ovr-lbl  { font-size: 12px; }
+      .card-pos      { font-size: 11px; }
+
+      /* Progression shields: larger than 640px reduction, match reference */
+      .shield-wrap          { width: 38px; height: 44px; }
+      .shield-wrap svg      { width: 30px !important; height: 36px !important; }
+      .step-name            { font-size: 9px; }
+      /* Level section: slightly high to clear card tip; wider bar with clear label gap */
+      .level-section        { margin-top: -20px; }
+      .level-section-label  { font-size: 15px; letter-spacing: 0.18em; margin-bottom: 12px; color: #c4b5fd; text-shadow: 0 1px 8px rgba(0,0,0,0.75); }
+      body.light .level-section-label { color: #7c3aed; text-shadow: 0 1px 4px rgba(255,255,255,0.9), 0 0 10px rgba(255,255,255,0.55); }
+      .level-progression    { max-width: 300px; margin-left: auto; margin-right: auto; overflow: visible; }
+      .level-steps          { min-width: unset; }
+
+      /* Bottom section: narrower + compact + visible bottom gap in tunnel bg */
+      .bottom-section { max-width: 290px; margin-top: 12px; padding: 10px 12px 8px; }
+      .result-hero-wrap     { padding-bottom: 20px; }
+      /* Secondary CTA: compact single-line — primary button dominates */
+      .btn-secondary { min-height: 44px; padding: 6px 14px; font-size: 12px; white-space: nowrap; }
+      .type-name      { font-size: 18px; }
+      .type-desc      { font-size: 13px; }
+      .type-row       { margin-bottom: 2px; }
+
+      /* Role model avatars: keep new design size */
+
+      /* DNA grid: 1 column */
+      .dna-grid { grid-template-columns: 1fr; }
+
+      /* Features grid: 1 column */
+      .features-grid { grid-template-columns: 1fr; }
+
+      /* Challenge section text */
+      .challenge-card-text { font-size: 13px; }
+
+      /* Actions row: keep 3 cols but reduce padding */
+      .btn-action { padding: 10px 4px; font-size: 11px; }
+    }
+
+    /* ── 390px — proportional card scale ── */
+    @media (max-width: 390px) {
+      .player-card           { width: min(290px, 92vw); }
+      .card-silhouette-zone  { height: 200px; }
+      .card-ovr              { font-size: 42px; }
+      .player-name           { font-size: 20px; }
+      .card-stat-val         { font-size: 24px; }
+    }
+
+    /* ── 360px — progression no-scroll, smallest shields ── */
+    @media (max-width: 360px) {
+      .level-steps  { min-width: unset; width: 100%; }
+      .shield-wrap  { width: 28px; height: 32px; }
+      .shield-wrap svg { width: 24px !important; height: 28px !important; }
+    }
+
+    /* ══════════════════════════════════════════════════
+       SVG FRAME ARCHITECTURE
+       ══════════════════════════════════════════════════ */
+
+    /* Outer container — width drives everything; SVG frame stretches to match */
+    .player-card {
+      position: relative;
+      display: inline-block;
+      overflow: visible;
+      width: min(320px, 92vw);
+      aspect-ratio: auto;
+      filter:
+        drop-shadow(0 0 20px var(--frame-glow, rgba(200,99,26,0.55)))
+        drop-shadow(0 0 8px var(--frame-glow, rgba(200,99,26,0.55)))
+        drop-shadow(0 0 3px var(--frame, #c8631a));
+    }
+
+    /* Tier CSS variables */
+    .card-wrapper[data-tier="bronze"] {
+      --frame: #c8631a;
+      --frame-secondary: #7a3a0a;
+      --frame-glow: rgba(200,99,26,0.55);
+    }
+    .card-wrapper[data-tier="silver"] {
+      --frame: #a8a8b8;
+      --frame-secondary: #737383;
+      --frame-glow: rgba(168,168,184,0.45);
+    }
+    .card-wrapper[data-tier="gold"] {
+      --frame: #c9a800;
+      --frame-secondary: #8f7600;
+      --frame-glow: rgba(201,168,0,0.5);
+    }
+    .card-wrapper[data-tier="elite"] {
+      --frame: #7b2fff;
+      --frame-secondary: #4b1fb8;
+      --frame-glow: rgba(123,47,255,0.55);
+    }
+    .card-wrapper[data-tier="legend"] {
+      --frame: #ffd700;
+      --frame-secondary: #c9a800;
+      --frame-glow: rgba(255,215,0,0.6);
+    }
+
+    /* SVG frame: absolutely fills player-card, draws outline, provides glow */
+    .card-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+      overflow: visible;
+      filter: drop-shadow(0 0 16px var(--frame-glow, rgba(200,99,26,0.55)))
+              drop-shadow(0 0 32px var(--frame-glow, rgba(200,99,26,0.55)));
+    }
+
+    /* Background layer: clipped dark fill in the exact shield shape */
+    .card-bg-effects {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      border-radius: 0;
+      opacity: 1;
+      background:
+        repeating-linear-gradient(45deg, transparent 0 9px, rgba(255,255,255,0.025) 9px 10px),
+        radial-gradient(ellipse 55% 45% at 50% 42%, var(--frame-glow) 0%, transparent 70%),
+        radial-gradient(ellipse at 50% 40%, #1a1a24 0%, #0d0d14 100%);
+      clip-path: url(#nla-shield-clip);
+      mask-image: none;
+      -webkit-mask-image: none;
+    }
+
+    /* Content layer: pads content away from SVG frame edges */
+    .card-content {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      padding: 5% 12% 4%;
+      box-sizing: border-box;
+    }
+
+    /* card-inner is now a transparent flex child — layout only, no clipping */
+    .player-card .card-inner {
+      width: 100% !important;
+      clip-path: none !important;
+      background: transparent !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+    }
+
+    /* Crown: legend tier only */
+    .card-frame .frame-crown { display: none; }
+    .card-wrapper[data-tier="legend"] .card-frame .frame-crown { display: block; }
+
+    /* Tier accent/color variables cascade from data-tier into card-inner children */
+    [data-tier="bronze"] .card-inner {
+      --accent: #c8631a;
+      --accent-glow-color: rgba(200,99,26,0.38);
+      --tier-stat-border: rgba(200,99,26,0.3);
+    }
+    [data-tier="silver"] .card-inner {
+      --accent: #a8a8b8;
+      --accent-glow-color: rgba(168,168,184,0.28);
+      --tier-stat-border: rgba(168,168,184,0.3);
+    }
+    [data-tier="gold"] .card-inner {
+      --accent: #c9a800;
+      --accent-glow-color: rgba(201,168,0,0.35);
+      --tier-stat-border: rgba(201,168,0,0.3);
+    }
+    [data-tier="elite"] .card-inner {
+      --accent: #9b5fff;
+      --accent-glow-color: rgba(123,47,255,0.35);
+      --tier-stat-border: rgba(123,47,255,0.3);
+    }
+    [data-tier="legend"] .card-inner {
+      --accent: #ffd700;
+      --accent-glow-color: rgba(255,215,0,0.35);
+      --tier-stat-border: rgba(255,215,0,0.3);
+    }
+
+
+    /* Divider inherits tier accent */
+    .card-divider {
+      background: linear-gradient(90deg, transparent 0%, var(--accent, rgba(255,106,0,0.55)) 30%, var(--accent, rgba(255,106,0,0.55)) 70%, transparent 100%) !important;
+    }
+
+    /* ── Content layout ── */
+
+    /* Header row: 3 columns — OVR | name+tagline | icons */
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      width: 100%;
+      margin-bottom: 4px;
+      padding-top: 18px;
+    }
+
+    /* OVR block: static in header left column */
+    .player-card .card-ovr-block {
+      position: static;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    /* Center column: name + tagline */
+    .card-center-col {
+      flex: 1;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 4px;
+      min-width: 0;
+    }
+
+    /* Icons: static in header right column */
+    .player-card .card-top-right {
+      position: static;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      align-items: flex-end;
+      flex-shrink: 0;
+    }
+
+    /* Reduce gap between stats grid and tier badge */
+    .card-stats-grid {
+      margin-bottom: 4px;
+    }
+
+    /* ── Disable old frame styles that conflict ── */
+    .card-placeholder {
+      background: transparent !important;
+      padding: 0 !important;
+      clip-path: none !important;
+    }
+    .card-glow-wrap,
+    .card-glow-wrap.tier-bronze,
+    .card-glow-wrap.tier-silver,
+    .card-glow-wrap.tier-gold,
+    .card-glow-wrap.tier-elite,
+    .card-glow-wrap.tier-legend {
+      filter: none !important;
+    }
+    .card-inner::after {
+      display: none !important;
+    }
+
+
+    /* ============================================================
+       FOOTBALLIQ — SPILLERKORT  |  Mobil-first: 390px
+       ============================================================ */
+
+    /* --- Tier CSS-variable --- */
+    [data-tier="bronze"] {
+      --frame:           #c07830;
+      --frame-secondary: #7a3e14;
+      --frame-glow:      rgba(192,120,48,0.55);
+      --card-bg-a:       #3d1f06;
+      --card-bg-b:       #180900;
+      --text-hi:         #edc880;
+      --text-lo:         rgba(237,200,128,0.60);
+      --tier-color:      #c07830;
+      --tier-glow:       rgba(192,120,48,1.0);
+      --tier-glow-soft:  rgba(192,120,48,0.22);
+      --tier-accent:     #dda060;
+    }
+    [data-tier="silver"] {
+      --frame:           #b4c8d8;
+      --frame-secondary: #7a96aa;
+      --frame-glow:      rgba(180,200,216,0.45);
+      --card-bg-a:       #1c2830;
+      --card-bg-b:       #081016;
+      --text-hi:         #d0e4f4;
+      --text-lo:         rgba(208,228,244,0.60);
+      --tier-color:      #b4c8d8;
+      --tier-glow:       rgba(180,200,216,1.0);
+      --tier-glow-soft:  rgba(180,200,216,0.18);
+      --tier-accent:     #e0f0ff;
+    }
+    [data-tier="gold"] {
+      --frame:           #e8bf38;
+      --frame-secondary: #c09010;
+      --frame-glow:      rgba(232,191,56,0.65);
+      --card-bg-a:       #3a2200;
+      --card-bg-b:       #180e00;
+      --text-hi:         #fde888;
+      --text-lo:         rgba(253,232,136,0.60);
+      --tier-color:      #e8bf38;
+      --tier-glow:       rgba(232,191,56,1.0);
+      --tier-glow-soft:  rgba(232,191,56,0.22);
+      --tier-accent:     #fde888;
+    }
+    [data-tier="elite"] {
+      --frame:           #b06ae8;
+      --frame-secondary: #7a34c0;
+      --frame-glow:      rgba(176,106,232,0.70);
+      --card-bg-a:       #1e0838;
+      --card-bg-b:       #0a0320;
+      --text-hi:         #dfb8ff;
+      --text-lo:         rgba(223,184,255,0.60);
+      --tier-color:      #b06ae8;
+      --tier-glow:       rgba(176,106,232,1.0);
+      --tier-glow-soft:  rgba(176,106,232,0.25);
+      --tier-accent:     #dfb8ff;
+    }
+    [data-tier="legend"] {
+      --frame:           #ff5a24;
+      --frame-secondary: #cc2800;
+      --frame-glow:      rgba(255,90,36,0.80);
+      --card-bg-a:       #3a0800;
+      --card-bg-b:       #160200;
+      --text-hi:         #ff9a72;
+      --text-lo:         rgba(255,154,114,0.60);
+      --tier-color:      #ff5a24;
+      --tier-glow:       rgba(255,90,36,1.0);
+      --tier-glow-soft:  rgba(255,90,36,0.28);
+      --tier-accent:     #ff9a72;
+    }
+
+    /* --- Scene --- */
+    .result-scene {
+      display: flex;
+      justify-content: center;
+      padding: 6px 0 20px;
+      position: relative;
+    }
+    /* Mobile: tighten gap between NLA heading and card, bring level shields closer */
+    @media (max-width: 599px) {
+      .result-hero-wrap .result-scene { padding-top: 2px; padding-bottom: 12px; }
+    }
+
+    /* --- Tier glow classes (JS kan skifte via class i stedet for data-tier) --- */
+    .tier-bronze { --tier-color:#d99b50; --tier-glow:rgba(217,155,80,0.65); --tier-glow-soft:rgba(217,155,80,0.22); --tier-accent:#ffcf8a; }
+    .tier-silver { --tier-color:#b4c8d8; --tier-glow:rgba(180,200,216,0.55); --tier-glow-soft:rgba(180,200,216,0.18); --tier-accent:#e0f0ff; }
+    .tier-gold   { --tier-color:#e8bf38; --tier-glow:rgba(232,191,56,0.70);  --tier-glow-soft:rgba(232,191,56,0.22);  --tier-accent:#fde888; }
+    .tier-elite  { --tier-color:#b06ae8; --tier-glow:rgba(176,106,232,0.75); --tier-glow-soft:rgba(176,106,232,0.25); --tier-accent:#dfb8ff; }
+    .tier-legend { --tier-color:#ff5a24; --tier-glow:rgba(255,90,36,0.80);   --tier-glow-soft:rgba(255,90,36,0.28);   --tier-accent:#ff9a72; }
+
+    /* --- Card wrapper --- */
+    .card-wrapper {
+      position: relative;
+      width: min(80vw, 460px);
+      aspect-ratio: 320 / 440;
+      overflow: hidden;
+      background: transparent;
+      border-radius: 18px;
+      filter: none;
+      transition: filter .35s ease, transform .35s ease;
+    }
+    .card-wrapper:hover {
+      filter: none;
+      transform: translateY(-3px) scale(1.015);
+    }
+    /* Mobile: base hover above overrides the 599px block — re-suppress here */
+    @media (max-width: 599px) {
+      .card-wrapper:hover { transform: scale(0.82); }
+    }
+
+    /* --- Lag 2: SVG kortramme --- */
+    .card-frame {
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* --- Lag 3: indhold --- */
+    .card-content {
+      position: absolute; inset: 0;
+      z-index: 3;
+      display: block !important;
+      padding: 0 !important;
+      font-family: 'Rajdhani', 'Arial Narrow', Arial, sans-serif;
+      color: var(--text-hi, #fde888);
+    }
+
+    /* OVR + position */
+    .card-meta {
+      position: absolute;
+      top: 26%;
+      left: 23%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1;
+      gap: 2px;
+    }
+    .card-ovr {
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-size: clamp(1.25rem, 5.5vw, 1.6rem);
+      color: var(--text-hi);
+      letter-spacing: 1px;
+      text-shadow: none;
+      line-height: 1;
+    }
+    .card-pos {
+      font-size: clamp(0.8rem, 3.5vw, 1.0rem);
+      font-weight: 700;
+      letter-spacing: 0;
+      color: var(--text-hi);
+      opacity: 0.9;
+    }
+
+    /* Spillerbillede — skjult (debug) */
+    .card-player-zone,
+    .card-player-zone *,
+    .card-player-img,
+    .card-player-fallback {
+      display: none !important;
+    }
+    .card-player-zone {
+      position: absolute;
+      top: 3%; left: 50%;
+      transform: translateX(-50%);
+      width: 60%; height: 55%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .card-player-img-wrap {
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .card-player-img {
+      max-height: 100%; max-width: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.55));
+    }
+    .card-player-fallback {
+      height: 82%;
+      color: var(--text-hi);
+    }
+
+    /* Gammel bund-container: skjult */
+    .card-lower {
+      display: none !important;
+    }
+
+    .card-name-wrap {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 68%;
+      text-align: center;
+    }
+    .card-name {
+      font-size: clamp(0.9rem, 4.2vw, 1.33rem);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--text-hi);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .card-tagline {
+      display: block;
+      font-size: clamp(0.48rem, 2.2vw, 0.62rem);
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-lo, rgba(253,232,136,0.60));
+      text-align: center;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    /* Ikoner øverst til højre — spejler OVR-blokken */
+    .card-top-right {
+      position: absolute;
+      top: 26%;
+      right: 22%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+      z-index: 5;
+    }
+    .card-icon {
+      display: block;
+      width: clamp(11px, 3vw, 14px);
+      height: clamp(11px, 3vw, 14px);
+    }
+
+    /* Stats 2×3 bokse */
+    .card-stats {
+      position: absolute;
+      top: 62%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 55%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, auto);
+      row-gap: 4px;
+      column-gap: 4px;
+    }
+    .stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      background: var(--tier-glow-soft);
+      border: 1px solid color-mix(in srgb, var(--frame) 55%, transparent);
+      border-radius: 4px;
+      padding: 2px 3px 3px;
+    }
+    .sv {
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-size: clamp(0.78rem, 3.8vw, 1.02rem);
+      color: var(--text-hi);
+      letter-spacing: 0.5px;
+    }
+    .sl {
+      font-size: clamp(0.44rem, 2.1vw, 0.58rem);
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: color-mix(in srgb, var(--text-hi) 82%, transparent);
+    }
+
+    /* Tier badge — absolut i bund-spidsen */
+    .tier-badge {
+      position: absolute;
+      bottom: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: clamp(0.68rem, 3.8vw, 0.92rem);
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--frame, #c9a800);
+      opacity: 1;
+      white-space: nowrap;
+      z-index: 5;
+      text-shadow: 0 0 8px var(--frame-glow, rgba(201,168,0,0.6));
+    }
+
+    /* ── DEBUG: nul alle glow/shadow-lag på kortområdet ──────────────────
+       Bekræftet synder: .card-frame { filter: drop-shadow(0 0 16px var(--frame-glow))
+         drop-shadow(0 0 32px var(--frame-glow)) }  ← gammel arkitektur-CSS
+         der matcher den nye SVG fordi den har class="card-frame".
+       --frame-glow arves fra [data-tier="gold"] → rgba(232,191,56,0.65).
+    ───────────────────────────────────────────────────────────────────── */
+    .card-frame {
+      box-shadow: none !important;
+      filter: none !important;
+    }
+    .card-wrapper,
+    .card-wrapper:hover {
+      filter: none !important;
+      box-shadow: none !important;
+    }
+    .card-wrapper > *:not(.card-frame) {
+      filter: none !important;
+      box-shadow: none !important;
+    }
+    .card-wrapper::before, .card-wrapper::after,
+    .card-frame::before,  .card-frame::after {
+      content: none !important;
+      display: none !important;
+      opacity: 0 !important;
+      background: none !important;
+      filter: none !important;
+    }
+    .player-card {
+      filter: none !important;
+      box-shadow: none !important;
+    }
+    /* ── /DEBUG ──────────────────────────────────────────────────────── */
+
+    /* ══════════════════════════════════════════════════
+       RESULT HERO WRAP — tunnel-baggrund bag kort+bottom
+       ══════════════════════════════════════════════════ */
+    .result-hero-wrap {
+      position: relative;
+      /* Bryd ud af .page ligesom .result-scene tidligere gjorde.
+         body{overflow-x:clip} og html{overflow-x:hidden} forhindrer
+         at 100vw-scrollbar skaber vandret scroll på desktop. */
+      width: 100vw;
+      margin-left: calc(-50vw + 50%);
+      overflow: hidden;
+    }
+    .result-hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      pointer-events: none;
+      background-color: #0b0f1a;
+      /* Lagdelt: nyt WebP øverst, eksisterende PNG som fallback */
+      background-image:
+        url('assets/Images/nla-result/tunnel-nat-mob.webp'),
+        url('assets/Images/nla-result/tunnel-nat.png');
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+    }
+    @media (min-width: 600px) {
+      .result-hero-bg {
+        background-image:
+          url('assets/Images/nla-result/tunnel-nat.webp'),
+          url('assets/Images/nla-result/tunnel-nat.png');
+      }
+    }
+    .result-hero-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to bottom,
+        rgba(0,0,0,0.52) 0%, rgba(0,0,0,0.18) 45%, rgba(0,0,0,0.62) 100%);
+    }
+    /* Mobil: lad stadion og tribunelys skinne igennem øverst */
+    @media (max-width: 599px) {
+      .result-hero-bg::after {
+        background: linear-gradient(to bottom,
+          rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.08) 45%, rgba(0,0,0,0.45) 100%);
+      }
+    }
+    /* DAG — nyt WebP øverst, eksisterende CSS-gradient som fallback */
+    body.light .result-hero-bg {
+      background-color: #b8b0a6;
+      background-image:
+        url('assets/Images/nla-result/tunnel-dag-mob.webp'),
+        linear-gradient(160deg, #c2bab0 0%, #aab0ba 55%, #8898a8 100%);
+      background-size: cover;
+      background-position: center top;
+    }
+    @media (min-width: 600px) {
+      body.light .result-hero-bg {
+        background-image:
+          url('assets/Images/nla-result/tunnel-dag.webp'),
+          linear-gradient(160deg, #c2bab0 0%, #aab0ba 55%, #8898a8 100%);
+      }
+    }
+    body.light .result-hero-bg::after {
+      background: linear-gradient(to bottom,
+        rgba(255,255,255,0.08) 0%, rgba(180,170,160,0.30) 100%);
+    }
+    /* Indhold i hero-wrapperen ligger over baggrundslaget */
+    .result-hero-wrap .result-scene,
+    .result-hero-wrap .bottom-section { position: relative; z-index: 1; }
+
+    /* Topbar + NLA-overskrift — centreret inden i det fuld-bredde hero-wrap */
+    .result-hero-topbar {
+      position: relative; z-index: 1;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 74px 16px 0;
+    }
+    /* Mobile ≤599px: position title+card so shield tip is at grass-band centre */
+    @media (max-width: 599px) {
+      .result-hero-wrap .result-hero-topbar { padding-top: 54px; }
+      /* Push NLA title 16px below nav bottom (nav ends at ~62px) by growing the
+         in-flow .topbar spacer; scene gets equal negative margin so card stays put */
+      .result-hero-topbar .topbar { padding-bottom: 18px; }
+      .result-hero-wrap .result-scene { margin-top: -16px; }
+    }
+
+    /* ══════════════════════════════════════════════════
+       ORANGE SEPARATOR scoped til DNA-sektionstop
+       ══════════════════════════════════════════════════ */
+    .sep-dna-divider {
+      height: 2px !important;
+      background: var(--accent) !important;
+      opacity: 0.85;
+      margin: 0 !important;
+    }
+
+    /* ══════════════════════════════════════════════════
+       DNA-SEKTION — full-bleed stadionbaggrund, bounded indhold
+       ══════════════════════════════════════════════════ */
+    .dna-section {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0 0 16px;
+      margin-top: 0;
+      position: relative;
+      isolation: isolate;
+    }
+    body.light .dna-section { background: transparent; }
+
+    /* Stadionbaggrund: fast højde = billedets naturlige visningshøjde (1350/1080 = 1,25 × bredden).
+       Gradient-stop i vw-enheder → forskydes IKKE når paneler åbner og sektionen vokser.
+       Gradient tonar MOD GRÆSFARVEN (#05180a) → sømløs overgang uden mørkt bånd. */
+    .dna-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: calc(-50vw + 50%);
+      width: 100vw;
+      height: 120vw;
+      z-index: -1;
+      pointer-events: none;
+      background-color: transparent;
+      background-image: url('assets/Images/nla-result/dna-stadion-nat-mob.webp');
+      background-size: 100% auto;
+      background-position: top center;
+      background-repeat: no-repeat;
+      -webkit-mask-image: linear-gradient(to bottom, black 0, black 70vw, transparent 118vw);
+      mask-image: linear-gradient(to bottom, black 0, black 70vw, transparent 118vw);
+    }
+    body.light .dna-section::before {
+      background-color: transparent;
+      background-image: url('assets/Images/nla-result/dna-stadion-dag-mob.webp');
+      background-size: 100% auto;
+      background-position: top center;
+      background-repeat: no-repeat;
+      -webkit-mask-image: linear-gradient(to bottom, black 0, black 70vw, transparent 118vw);
+      mask-image: linear-gradient(to bottom, black 0, black 70vw, transparent 118vw);
+    }
+    /* Græs: top ved 55vw, fuldt dækkende ved 70vw (= 55+15vw) — præcis samme punkt
+       som stadion begynder at tone ud → ingen zone med begge lag semi-transparente. */
+    .dna-section::after {
+      content: '';
+      position: absolute;
+      left: calc(-50vw + 50%);
+      width: 100vw;
+      top: 55vw;
+      height: calc(100% - 55vw);
+      z-index: -2;
+      pointer-events: none;
+      background-color: #05180a;
+      background-image: url('assets/Images/nla-result/dna-graes-nat-mob.webp');
+      background-size: 100% auto;
+      background-position: top center;
+      background-repeat: no-repeat;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 15vw);
+      mask-image: linear-gradient(to bottom, transparent 0, black 15vw);
+    }
+    body.light .dna-section::after {
+      background-color: #0a1f0d;
+      background-image: url('assets/Images/nla-result/dna-graes-dag-mob.webp');
+      background-size: 100% auto;
+      background-position: top center;
+      background-repeat: no-repeat;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 15vw);
+      mask-image: linear-gradient(to bottom, transparent 0, black 15vw);
+    }
+
+    /* dna-top-band: kun strukturel wrapper, ingen baggrund (::before håndterer det) */
+    .dna-top-band {
+      width: 100vw;
+      margin-left: calc(-50vw + 50%);
+      padding: 0;
+      border-radius: 0;
+      background: none;
+    }
+    body.light .dna-top-band { background: none; }
+    /* Indhold inde i top-band centreres til sidebredden */
+    .dna-top-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px 16px 10px;
+    }
+    @media (max-width: 599px) { .dna-top-inner { padding-left: 12px; padding-right: 12px; } }
+
+    .dna-eyebrow {
+      display: flex; align-items: center; gap: 6px;
+      font-family: var(--font-d); font-size: 11px; font-weight: 700;
+      letter-spacing: 3px; color: var(--purple); text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+    body.light .dna-eyebrow {
+      color: #6d28d9;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.45), 0 0 12px rgba(255,255,255,0.50);
+      -webkit-text-stroke: 0.4px rgba(0,0,0,0.40);
+    }
+    .dna-heading {
+      font-family: var(--font-d); font-size: 36px; font-weight: 900;
+      color: var(--text); text-transform: uppercase; line-height: 1.1;
+      margin-bottom: 4px; letter-spacing: 0.5px;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.45);
+    }
+    @media (min-width: 480px) { .dna-heading { font-size: 44px; } }
+    .dna-heading-accent { color: var(--purple); }
+    /* Lys tilstand: DNA-sektion er altid mørk (stadion) → hvid tekst som i reference */
+    body.light .dna-heading { color: #111827; text-shadow: 0 1px 2px rgba(0,0,0,0.20); }
+    body.light .dna-heading-accent { color: #6d28d9; text-shadow: 0 1px 2px rgba(0,0,0,0.15); }
+    .dna-subtext {
+      font-size: 13px; color: var(--muted); margin-bottom: 12px;
+    }
+    body.light .dna-subtext { color: rgba(255,255,255,0.78); }
+    body.light .dna-hint-tap { color: rgba(255,255,255,0.60); }
+    body.light .dna-footer-note { color: rgba(255,255,255,0.50); }
+    /* Lys tilstand: insight/feedback/mission på mørk stadionbaggrund */
+    body.light .dna-insight-row { border-color: rgba(255,255,255,0.15); background: rgba(0,0,0,0.18); }
+    body.light .dna-explain { background: rgba(255,107,26,0.12); border-color: rgba(255,255,255,0.10); }
+    body.light .dna-explain-body { color: rgba(255,255,255,0.88); }
+    body.light .dna-explain-tip  { color: rgba(255,255,255,0.60); }
+    body.light .dna-feedback-q   { color: rgba(255,255,255,0.88); }
+    body.light .dna-feedback-note-label { color: rgba(255,255,255,0.65); }
+    body.light .dna-fb-btn { color: rgba(255,255,255,0.75); border-color: rgba(255,255,255,0.22); }
+    body.light .dna-fb-btn:hover { border-color: var(--accent); color: var(--accent); }
+    body.light .dna-feedback-textarea {
+      background: rgba(255,255,255,0.10); color: rgba(255,255,255,0.88);
+      border-color: rgba(255,255,255,0.18);
+    }
+    body.light .dna-mission-title  { color: rgba(255,255,255,0.92); }
+    body.light .dna-mission-coming { color: rgba(255,255,255,0.55); }
+    #radar-svg-wrap { width: 100%; overflow: visible; }
+    .dna-hint-tap {
+      font-size: 11px; color: var(--muted); text-align: center;
+      margin: 14px 0 0; font-style: italic;
+    }
+    .dna-quiz-style-note {
+      font-size: 11px; color: rgba(255,255,255,0.72); text-align: center;
+      margin: 6px 0 0; font-style: italic;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.85), 0 0 16px rgba(0,0,0,0.70);
+    }
+    body.light .dna-quiz-style-note { color: rgba(255,255,255,0.60); }
+    .dna-old-radar-note {
+      font-size: 11px; color: rgba(255,200,80,0.88); text-align: center;
+      margin: 4px 0 0; font-style: italic;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.85);
+    }
+    body.light .dna-old-radar-note { color: rgba(200,130,20,0.90); text-shadow: none; }
+
+    /* DNA grid */
+    .dna-grid { display: block; margin-top: 10px; }
+    .dna-card-ul {
+      list-style: none; padding: 0; margin: 0;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+    .dna-card-li { display: block; }
+    .dna-card {
+      width: 100%; box-sizing: border-box;
+      background: var(--surface2);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 10px;
+      display: flex; flex-direction: row; align-items: flex-start; gap: 8px;
+      cursor: pointer; text-align: left;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+      min-height: 48px;
+    }
+    .dna-card:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .dna-card[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: rgba(255,107,26,0.08);
+      box-shadow: 0 0 8px rgba(255,107,26,0.22);
+    }
+    body.light .dna-card { background: #fff; border-color: rgba(0,0,0,0.10); }
+    body.light .dna-card[aria-pressed="true"] {
+      border-color: var(--accent); background: rgba(255,107,26,0.07);
+    }
+    .dna-icon { width: 26px; flex-shrink: 0; padding-top: 2px; line-height: 1; }
+    .dna-card-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+    .dna-val  { font-size: 28px; font-weight: 900; line-height: 1; }
+    .dna-name { font-size: 11px; font-weight: 600; color: var(--muted); line-height: 1.3; white-space: normal; word-break: break-word; }
+    .dna-no-data {
+      grid-column: 1 / -1; padding: 16px; text-align: center;
+      color: var(--muted); font-size: 13px;
+    }
+    .dna-no-data-link {
+      display: inline-block; margin-top: 8px;
+      color: var(--accent); font-weight: 600; font-size: 13px; text-decoration: none;
+    }
+    .dna-no-data-link:hover { text-decoration: underline; }
+
+    /* Forklaringspanel */
+    .dna-explain { background: rgba(255,107,26,0.07); border-radius: 0; }
+    body.light .dna-explain { background: rgba(255,107,26,0.06); }
+    @media (prefers-reduced-motion: no-preference) {
+      .dna-explain { animation: dna-fadein 0.18s ease; }
+      @keyframes dna-fadein { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
+    }
+    .dna-explain-eyebrow {
+      font-family: var(--font-d); font-size: 10px; font-weight: 700;
+      letter-spacing: 2.5px; color: var(--accent); text-transform: uppercase;
+      margin: 0 0 4px;
+    }
+    .dna-explain-name {
+      font-family: var(--font-d); font-size: 15px; font-weight: 800;
+      color: var(--accent); text-transform: uppercase; margin-bottom: 4px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .dna-explain-body { font-size: 13px; color: var(--text); line-height: 1.55; margin-bottom: 6px; }
+    .dna-explain-tip  { font-size: 12px; color: var(--muted); line-height: 1.5; font-style: italic; }
+
+    /* Spillersignatur eyebrow — nu inde i banneret som første element */
+    .identity-eyebrow {
+      font-family: var(--font-d); font-size: 10px; font-weight: 700;
+      letter-spacing: 2.5px; color: rgba(200,160,255,0.75); text-transform: uppercase;
+      margin: 0 0 4px;
+    }
+    /* Identitet — mørkt, slank banner med tydelig lilla kant */
+    .identity-wrap {
+      margin-top: 10px; position: relative;
+      background: linear-gradient(135deg, rgba(10,4,22,0.97) 0%, rgba(30,10,65,0.94) 100%);
+      border: 1.5px solid rgba(139,92,246,0.65);
+      border-radius: 14px; padding: 10px 92px 10px 14px;
+      box-shadow: 0 0 28px rgba(139,92,246,0.28), inset 0 1px 0 rgba(255,255,255,0.05);
+      text-align: left;
+    }
+    body.light .identity-wrap {
+      background: linear-gradient(135deg, rgba(10,4,22,0.98) 0%, rgba(30,10,65,0.96) 100%);
+    }
+    .identity-words { font-size: 22px; font-weight: 900; color: #fff; letter-spacing: 0.08em; text-transform: uppercase; }
+    .identity-text  { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.4; margin-top: 4px; }
+    .identity-boot-slot {
+      position: absolute; right: 0; bottom: 0;
+      width: 88px; height: 106px;
+      background: url('assets/Images/nla-result/identity-boot.png') right bottom/contain no-repeat;
+      opacity: 0.58; pointer-events: none;
+    }
+
+    /* Kombineret insight-panel */
+    .dna-insight-row {
+      margin-top: 10px; border: 1px solid rgba(139,92,246,0.20);
+      border-radius: 12px; overflow: hidden;
+    }
+    .dna-explain {
+      margin-top: 0; padding: 14px 16px;
+      border-bottom: 1px solid rgba(139,92,246,0.15); border-radius: 0;
+    }
+    /* Feedback */
+    .dna-feedback { margin-top: 0; padding: 14px 16px; text-align: left; }
+    .dna-feedback-q { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+    .dna-feedback-btns { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+    .dna-fb-btn {
+      padding: 8px 14px; border-radius: 8px; border: 1.5px solid var(--border);
+      background: transparent; color: var(--muted); font-size: 13px; font-weight: 600;
+      cursor: pointer; font-family: var(--font-b); min-height: 44px; transition: all 0.15s;
+    }
+    .dna-fb-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .dna-fb-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .dna-fb-btn:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .dna-feedback-note { margin-top: 10px; text-align: left; }
+    .dna-feedback-note-label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    .dna-feedback-textarea {
+      width: 100%; background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 8px; color: var(--text); font-family: var(--font-b);
+      font-size: 13px; padding: 8px 10px; resize: vertical;
+    }
+    .dna-feedback-textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+    body.light .dna-feedback-textarea { background: #fff; }
+    .dna-feedback-save {
+      margin-top: 6px; padding: 8px 16px; background: var(--accent); color: #fff;
+      border: none; border-radius: 8px; font-size: 13px; font-weight: 600;
+      cursor: pointer; font-family: var(--font-b); min-height: 44px;
+    }
+    .dna-feedback-save:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .dna-feedback-confirm { margin-top: 8px; font-size: 12px; color: #10b981; font-weight: 600; }
+
+    /* DNA-mission */
+    .dna-mission {
+      margin-top: 14px; padding: 20px 16px; text-align: center;
+      background: linear-gradient(135deg, rgba(91,33,182,0.14) 0%, rgba(109,40,217,0.07) 100%);
+      border: 1px solid rgba(139,92,246,0.32); border-radius: 14px;
+      box-shadow: 0 0 18px rgba(139,92,246,0.09);
+    }
+    .dna-mission-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2px; color: var(--purple);
+      text-transform: uppercase; margin-bottom: 4px;
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .dna-mission-title { font-size: 18px; font-weight: 900; color: var(--text); margin-bottom: 8px; }
+    .dna-mission-btn {
+      padding: 10px 20px; background: var(--accent); color: #fff; border: none;
+      border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;
+      font-family: var(--font-b); min-height: 44px;
+    }
+    .dna-mission-btn[disabled] {
+      background: transparent; cursor: not-allowed;
+      border: 1px solid rgba(139,92,246,0.30); color: rgba(139,92,246,0.50);
+    }
+    .dna-mission-coming { font-size: 11px; color: var(--muted); font-style: italic; margin-top: 5px; }
+
+    /* Del mit DNA — fyldt lilla */
+    .dna-share-btn {
+      display: block; width: 100%; margin-top: 14px;
+      padding: 11px 20px; background: var(--purple);
+      border: 1.5px solid var(--purple); color: #fff;
+      border-radius: 8px; font-size: 14px; font-weight: 700;
+      cursor: pointer; font-family: var(--font-b); min-height: 44px;
+      transition: background 0.15s;
+    }
+    .dna-share-btn:hover { background: #6d28d9; border-color: #6d28d9; }
+    .dna-share-btn[disabled] { opacity: 0.4; cursor: not-allowed; }
+    .dna-share-btn:focus { outline: 2px solid var(--purple); outline-offset: 2px; }
+
+    .dna-footer-note {
+      margin-top: 14px; font-size: 11px; color: var(--muted);
+      text-align: center; font-style: italic;
+    }
+    /* Radar interaktive hit-areas */
+    .dna-radar-hit { cursor: pointer; fill: transparent; }
+    .dna-radar-hit:focus { outline: none; }
+    .dna-radar-hit:focus-visible + .dna-radar-label { text-decoration: underline; }
+
+    /* ══════════════════════════════════════════════════
+       9-PUNKT DNA REDESIGN — override-blok
+       ══════════════════════════════════════════════════ */
+
+    /* 1. Centrér titel og radar — undertekst skjult, radar rykket op */
+    .dna-top-inner { text-align: center; }
+    .dna-eyebrow   { justify-content: center; }
+    #radar-svg-wrap { margin-top: -18px; }
+    .dna-subtext { display: none; }
+    .dna-top-inner { padding-bottom: 4px; }
+
+    /* Hjælpetekst: læsbar over begge baggrunde */
+    .dna-hint-tap {
+      color: rgba(255,255,255,0.88);
+      text-shadow: 0 1px 6px rgba(0,0,0,0.85), 0 0 16px rgba(0,0,0,0.70);
+    }
+    body.light .dna-hint-tap {
+      color: rgba(255,255,255,0.92);
+      text-shadow: 0 1px 6px rgba(0,0,0,0.85), 0 0 18px rgba(0,0,0,0.65);
+    }
+
+    /* Græs lys tilstand: dæmp hvidlig glans, berig grøn */
+    body.light .dna-section::after { filter: brightness(0.87) saturate(1.25); }
+
+    /* 5. Signatur-banner: kompakt kondenseret layout */
+    .identity-wrap {
+      padding: 8px 78px 8px 12px;
+      margin-top: 8px;
+    }
+    .identity-words {
+      font-family: var(--font-d);
+      font-size: 18px;
+      letter-spacing: 0.05em;
+      line-height: 1.1;
+    }
+    .identity-text { font-size: 11px; line-height: 1.35; margin-top: 2px; }
+    .identity-boot-slot { width: 74px; height: 90px; }
+
+    /* 6. Egenskabskort: meget kompakte, ikon venstre, navn over værdi */
+    .dna-card {
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(10,14,24,0.82);
+      border-color: rgba(255,255,255,0.18);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      align-items: center;
+      min-height: 44px;
+    }
+    .dna-card[aria-pressed="true"] {
+      background: rgba(10,14,24,0.90);
+    }
+    body.light .dna-card {
+      background: rgba(10,14,24,0.78);
+      border-color: rgba(255,255,255,0.22);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    body.light .dna-card[aria-pressed="true"] {
+      background: rgba(10,14,24,0.92);
+    }
+    .dna-icon { width: 22px; padding-top: 0; }
+    .dna-card-info { gap: 1px; }
+    .dna-name {
+      font-size: 9px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.4px; order: -1;
+      color: rgba(255,255,255,0.78);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .dna-val { font-size: 20px; color: rgba(255,255,255,0.97); }
+
+    /* 7. Valgt egenskab: kompakt ét-række panel */
+    .dna-insight-row {
+      display: flex; flex-direction: row; align-items: stretch;
+      border-color: rgba(255,106,0,0.50);
+      background: rgba(10,14,24,0.90);
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    }
+    /* hidden-attributten ville blive overskrevet af display:flex ovenfor */
+    .dna-insight-row[hidden] { display: none !important; }
+    body.light .dna-insight-row { background: rgba(8,12,22,0.92); border-color: rgba(255,106,0,0.65); }
+
+    /* Ikon + tekst (venstre+midter) */
+    .dna-explain {
+      display: flex; flex-direction: row; align-items: center;
+      flex: 1; min-width: 0; gap: 10px;
+      padding: 11px 8px 11px 12px;
+      border-bottom: none;
+      border-right: 1px solid rgba(255,106,0,0.15);
+    }
+    .dna-explain-icon-col {
+      flex-shrink: 0; padding-top: 0;
+      width: 38px; height: 38px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .dna-explain-content { flex: 1; min-width: 0; }
+    .dna-explain-eyebrow {
+      font-size: 9px; font-weight: 700; letter-spacing: 2px;
+      color: rgba(255,106,0,0.90); text-transform: uppercase;
+      margin-bottom: 2px; font-family: var(--font-d);
+    }
+    .dna-explain-name {
+      font-size: 13px; font-weight: 700; margin-bottom: 2px; line-height: 1.3;
+    }
+    .dna-irow-val { color: rgba(255,255,255,0.50); font-weight: 500; font-size: 12px; }
+    .dna-explain-body {
+      font-size: 11px; color: rgba(255,255,255,0.65); line-height: 1.35; margin-bottom: 0;
+    }
+    .dna-explain-tip { display: none; }
+
+    /* Feedback (højre kolonne) */
+    .dna-feedback {
+      flex-shrink: 0; padding: 10px 12px;
+      display: flex; flex-direction: column; justify-content: center; gap: 5px;
+      min-width: 88px;
+    }
+    .dna-feedback-q { font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.78); margin-bottom: 0; }
+    .dna-feedback-btns { justify-content: flex-start; gap: 4px; flex-wrap: wrap; }
+    .dna-fb-btn { padding: 5px 8px; font-size: 11px; min-height: 30px; }
+
+    /* 360 px: knapper stables lodret i højre kolonne */
+    @media (max-width: 380px) {
+      .dna-explain { padding: 10px 6px 10px 10px; gap: 8px; }
+      .dna-explain-icon-col { width: 34px; height: 34px; border-radius: 7px; }
+      .dna-feedback { min-width: 80px; padding: 8px 9px; }
+      .dna-feedback-btns { flex-direction: column; gap: 3px; }
+      .dna-fb-btn { min-height: 26px; padding: 3px 7px; }
+    }
+
+    /* 8. Næste mission: ét panel, horisontal layout */
+    .dna-mission {
+      padding: 11px 13px;
+      text-align: left;
+      display: flex; flex-direction: row; align-items: center;
+      gap: 11px; flex-wrap: wrap;
+    }
+    .dna-mission-icon-col {
+      flex-shrink: 0; color: var(--purple);
+      display: flex; align-items: center; justify-content: center;
+      width: 38px; height: 38px;
+      background: rgba(139,92,246,0.15); border-radius: 50%;
+    }
+    .dna-mission-content { flex: 1; min-width: 120px; }
+    .dna-mission-action  { flex-shrink: 0; }
+    .dna-mission-label   { margin-bottom: 1px; justify-content: flex-start; font-size: 10px; letter-spacing: 1.8px; }
+    .dna-mission-title   { font-size: 14px; font-weight: 800; margin-bottom: 1px; }
+    .dna-mission-coming  { font-size: 10px; margin-top: 0; }
+    .dna-mission-btn     { padding: 8px 12px; font-size: 13px; white-space: nowrap; }
+    body.light .dna-mission-title  { color: rgba(255,255,255,0.92); }
+    body.light .dna-mission-coming { color: rgba(255,255,255,0.55); }
+
+    /* ── Ingen-data tilstand ── */
+    body.nla-no-data .type-label,
+    body.nla-no-data .type-row,
+    body.nla-no-data #player-desc,
+    body.nla-no-data .rolemodel-row,
+    body.nla-no-data .cta-stack,
+    body.nla-no-data #dna-section,
+    body.nla-no-data .sep-dna-divider,
+    body.nla-no-data .challenge-section,
+    body.nla-no-data .level-section { display:none !important; }
+    body.nla-no-data #btn-share-card { display:none !important; }
+    .no-quiz-cta { display:none; text-align:center; padding:24px 0 8px; }
+    body.nla-no-data .no-quiz-cta { display:block; }
+    .no-quiz-msg { font-size:16px; font-weight:700; color:var(--text); margin-bottom:14px; }
+    button[disabled].btn-secondary,
+    button[disabled].rolemodel-unlock,
+    button[disabled].btn-action { opacity:0.40; cursor:not-allowed; pointer-events:none; }
+
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body><script>(function(){try{var t=localStorage.getItem('fiq_theme'),h=new Date().getHours();if(t?t==='light':(h>=6&&h<20))document.body.classList.add('light');}catch(e){}})()</script>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" onclick="window.location.href='index.html'">
+    <svg class="nav-logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="40" height="40" rx="10" fill="#1a1a1a"/>
+      <path d="M23 6L12 22H20L17 34L28 18H20L23 6Z" fill="#ff6a00"/>
+      <path d="M27 10L30 7L33 10M30 7V15" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="nav-logo-text">
+      <span class="nav-logo-top">Next <span style="color:#ff6a00">Level</span></span>
+      <span class="nav-logo-bottom">Academy</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <button class="nav-link" onclick="window.location.href='index.html'">Hjem</button>
+    <button class="nav-link active" onclick="window.location.href='index.html#quiz'">Quiz</button>
+    <button class="nav-link" onclick="window.location.href='index.html#stars'">Stjernespillere</button>
+    <button class="nav-link" onclick="window.location.href='index.html#training'">Træning</button>
+    <button class="nav-link" onclick="window.location.href='index.html#library'">📚 Mit bibliotek</button>
+    <button class="nav-link" onclick="window.location.href='index.html#premium'" style="border:1.5px solid #ff6a00;color:#ff8c00;">⭐ Premium</button>
+    <div id="nav-auth-area"><button class="nav-link" onclick="window.location.href='index.html#login'" style="border:0.5px solid var(--border);color:var(--muted);">Log ind</button></div>
+  </div>
+  <button class="theme-icon-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Skift til lyst tema" aria-pressed="false">🌙</button>
+  <button class="nav-hamburger" id="nav-hamburger" onclick="toggleMobileNav(event)" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+
+  <!-- REMOVE BEFORE LAUNCH: tier switcher -->
+  <button onclick="toggleTierMenu()" style="
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    cursor: pointer;
+    font-size: 14px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  ">🎨</button>
+
+  <!-- REMOVE BEFORE LAUNCH: tier menu popup -->
+  <div id="tier-menu" style="
+    display: none;
+    position: fixed;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 999;
+    background: #1a1a2a;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 6px;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 100px;
+  ">
+    <button onclick="setPreviewTier('bronze')" style="background:transparent;border:none;color:#c8631a;cursor:pointer;padding:6px 10px;text-align:left;font-size:13px">★ Bronze</button>
+    <button onclick="setPreviewTier('silver')" style="background:transparent;border:none;color:#a8a8b8;cursor:pointer;padding:6px 10px;text-align:left;font-size:13px">★ Silver</button>
+    <button onclick="setPreviewTier('gold')"   style="background:transparent;border:none;color:#c9a800;cursor:pointer;padding:6px 10px;text-align:left;font-size:13px">★ Gold</button>
+    <button onclick="setPreviewTier('elite')"  style="background:transparent;border:none;color:#7b2fff;cursor:pointer;padding:6px 10px;text-align:left;font-size:13px">★ Elite</button>
+    <button onclick="setPreviewTier('legend')" style="background:transparent;border:none;color:#ffd700;cursor:pointer;padding:6px 10px;text-align:left;font-size:13px">👑 Legend</button>
+  </div>
+</nav>
+
+<div class="nav-drawer" id="nav-drawer">
+  <button class="nav-link" onclick="window.location.href='index.html';closeMobileNav()">🏠 Hjem</button>
+  <button class="nav-link active" onclick="window.location.href='index.html#quiz';closeMobileNav()">🧬 Quiz</button>
+  <button class="nav-link" onclick="window.location.href='index.html#stars';closeMobileNav()">⭐ Stjernespillere</button>
+  <button class="nav-link" onclick="window.location.href='index.html#training';closeMobileNav()">📋 Træning</button>
+  <button class="nav-link" onclick="window.location.href='index.html#library';closeMobileNav()">📚 Mit bibliotek</button>
+  <div style="height:0.5px;background:rgba(255,255,255,0.07);margin:4px 0"></div>
+  <button class="nav-link" onclick="window.location.href='index.html#premium';closeMobileNav()" style="border:1.5px solid #ff6a00;color:#ff8c00;">⭐ Premium</button>
+  <div id="mob-auth-area"><button class="nav-link" onclick="window.location.href='index.html#login';closeMobileNav()" style="width:100%;border:0.5px solid var(--border);color:var(--muted);">Log ind</button></div>
+</div>
+
+<div class="page">
+
+  <!-- ═══ RESULT HERO WRAP — tunnel-baggrund bag nav + kort + bottom-section ═══ -->
+  <div class="result-hero-wrap">
+  <div class="result-hero-bg" aria-hidden="true"></div>
+
+  <!-- Topbar + NLA-overskrift over tunnel-baggrunden -->
+  <div class="result-hero-topbar">
+    <div class="topbar"></div>
+    <div style="
+      text-align: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #ff6a00;
+      text-transform: uppercase;
+      padding: 2px 0 0;
+      margin-bottom: 2px;
+    ">NEXT LEVEL ACADEMY</div>
+  </div>
+
+  <!-- ===== FOOTBALLIQ SPILLERKORT ===== -->
+  <section class="result-scene">
+
+    <div class="card-wrapper" id="playerCard" data-tier="gold">
+
+      <!-- SVG Kortramme -->
+      <svg class="card-frame" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="406" viewBox="0 0 304.5 305.25" height="407" preserveAspectRatio="xMidYMid slice"><defs><clipPath id="080f7021a4"><path d="M 0.125 0 L 303.878906 0 L 303.878906 304.5 L 0.125 304.5 Z M 0.125 0 " clip-rule="nonzero"/></clipPath><clipPath id="d6c7cda66a"><path d="M 7.761719 5.25 L 303.878906 5.25 L 303.878906 304.5 L 7.761719 304.5 Z M 7.761719 5.25 " clip-rule="nonzero"/></clipPath><clipPath id="723aa25702"><path d="M 280 9 L 303.878906 9 L 303.878906 304.5 L 280 304.5 Z M 280 9 " clip-rule="nonzero"/></clipPath><clipPath id="cca4515eeb"><path d="M 7.761719 10.875 L 20.292969 10.875 L 20.292969 304.5 L 7.761719 304.5 Z M 7.761719 10.875 " clip-rule="nonzero"/></clipPath><clipPath id="e07e505129"><path d="M 110 252 L 166 252 L 166 304.5 L 110 304.5 Z M 110 252 " clip-rule="nonzero"/></clipPath><clipPath id="899531c961"><path d="M 139 252 L 195 252 L 195 304.5 L 139 304.5 Z M 139 252 " clip-rule="nonzero"/></clipPath><clipPath id="721e6998c0"><path d="M 129 5.25 L 164 5.25 L 164 47 L 129 47 Z M 129 5.25 " clip-rule="nonzero"/></clipPath><clipPath id="3f2dbbbbd3"><path d="M 137 5.25 L 172 5.25 L 172 47 L 137 47 Z M 137 5.25 " clip-rule="nonzero"/></clipPath><clipPath id="a0eb6b025d"><path d="M 60 226 L 161 226 L 161 304.5 L 60 304.5 Z M 60 226 " clip-rule="nonzero"/></clipPath><clipPath id="686494bb4b"><path d="M 143 228 L 240 228 L 240 304.5 L 143 304.5 Z M 143 228 " clip-rule="nonzero"/></clipPath><clipPath id="e151f10fda"><path d="M 67 5.25 L 164 5.25 L 164 62 L 67 62 Z M 67 5.25 " clip-rule="nonzero"/></clipPath><clipPath id="8d4528caef"><path d="M 136 5.25 L 233 5.25 L 233 62 L 136 62 Z M 136 5.25 " clip-rule="nonzero"/></clipPath><clipPath id="0262bf7f5b"><path d="M 209.492188 171.59375 L 209.769531 171.59375 L 209.769531 171.851562 L 209.492188 171.851562 Z M 209.492188 171.59375 " clip-rule="nonzero"/></clipPath><clipPath id="ff296698a7"><path d="M 209.753906 171.78125 C 209.226562 171.960938 209.695312 171.609375 209.695312 171.609375 " clip-rule="nonzero"/></clipPath><clipPath id="dc32d14e33"><path d="M 209.753906 171.78125 C 209.226562 171.960938 209.695312 171.609375 209.695312 171.609375 " clip-rule="nonzero"/></clipPath><clipPath id="941d7e98e6"><path d="M 209.609375 171.945312 L 209.875 171.945312 L 209.875 172.207031 L 209.609375 172.207031 Z M 209.609375 171.945312 " clip-rule="nonzero"/></clipPath><clipPath id="fec8ea67e4"><path d="M 209.871094 172.136719 C 209.34375 172.3125 209.8125 171.960938 209.8125 171.960938 " clip-rule="nonzero"/></clipPath><clipPath id="84dbf39147"><path d="M 209.871094 172.136719 C 209.34375 172.3125 209.8125 171.960938 209.8125 171.960938 " clip-rule="nonzero"/></clipPath><clipPath id="91b1f17132"><path d="M 209.492188 171.59375 L 209.769531 171.59375 L 209.769531 171.851562 L 209.492188 171.851562 Z M 209.492188 171.59375 " clip-rule="nonzero"/></clipPath><clipPath id="63c751c5bb"><path d="M 209.753906 171.78125 C 209.226562 171.960938 209.695312 171.609375 209.695312 171.609375 " clip-rule="nonzero"/></clipPath><clipPath id="01d37cd970"><path d="M 209.753906 171.78125 C 209.226562 171.960938 209.695312 171.609375 209.695312 171.609375 " clip-rule="nonzero"/></clipPath><clipPath id="2ec22623b1"><path d="M 88.023438 171.316406 L 90.542969 171.316406 L 90.542969 173.839844 L 88.023438 173.839844 Z M 88.023438 171.316406 " clip-rule="nonzero"/></clipPath><clipPath id="8a70d64b2e"><path d="M 89.285156 171.316406 C 88.589844 171.316406 88.023438 171.878906 88.023438 172.574219 C 88.023438 173.273438 88.589844 173.839844 89.285156 173.839844 C 89.980469 173.839844 90.542969 173.273438 90.542969 172.574219 C 90.542969 171.878906 89.980469 171.316406 89.285156 171.316406 Z M 89.285156 171.316406 " clip-rule="nonzero"/></clipPath><clipPath id="823f4ba510"><path d="M 89.285156 171.316406 C 88.589844 171.316406 88.023438 171.878906 88.023438 172.574219 C 88.023438 173.273438 88.589844 173.839844 89.285156 173.839844 C 89.980469 173.839844 90.542969 173.273438 90.542969 172.574219 C 90.542969 171.878906 89.980469 171.316406 89.285156 171.316406 Z M 89.285156 171.316406 " clip-rule="nonzero"/></clipPath><clipPath id="e138a583ef"><path d="M 207.820312 170.667969 L 210.566406 170.667969 L 210.566406 173.421875 L 207.820312 173.421875 Z M 207.820312 170.667969 " clip-rule="nonzero"/></clipPath><clipPath id="708c6ccb82"><path d="M 209.195312 170.667969 C 208.4375 170.667969 207.820312 171.285156 207.820312 172.042969 C 207.820312 172.804688 208.4375 173.421875 209.195312 173.421875 C 209.953125 173.421875 210.566406 172.804688 210.566406 172.042969 C 210.566406 171.285156 209.953125 170.667969 209.195312 170.667969 Z M 209.195312 170.667969 " clip-rule="nonzero"/></clipPath><clipPath id="f2acf54987"><path d="M 209.195312 170.667969 C 208.4375 170.667969 207.820312 171.285156 207.820312 172.042969 C 207.820312 172.804688 208.4375 173.421875 209.195312 173.421875 C 209.953125 173.421875 210.566406 172.804688 210.566406 172.042969 C 210.566406 171.285156 209.953125 170.667969 209.195312 170.667969 Z M 209.195312 170.667969 " clip-rule="nonzero"/></clipPath><clipPath id="8e9f42523a"><path d="M 87.910156 142.863281 L 90.429688 142.863281 L 90.429688 145.386719 L 87.910156 145.386719 Z M 87.910156 142.863281 " clip-rule="nonzero"/></clipPath><clipPath id="d5aaa50d5e"><path d="M 89.167969 142.863281 C 88.472656 142.863281 87.910156 143.425781 87.910156 144.125 C 87.910156 144.824219 88.472656 145.386719 89.167969 145.386719 C 89.863281 145.386719 90.429688 144.824219 90.429688 144.125 C 90.429688 143.425781 89.863281 142.863281 89.167969 142.863281 Z M 89.167969 142.863281 " clip-rule="nonzero"/></clipPath><clipPath id="c0db540ec6"><path d="M 89.167969 142.863281 C 88.472656 142.863281 87.910156 143.425781 87.910156 144.125 C 87.910156 144.824219 88.472656 145.386719 89.167969 145.386719 C 89.863281 145.386719 90.429688 144.824219 90.429688 144.125 C 90.429688 143.425781 89.863281 142.863281 89.167969 142.863281 Z M 89.167969 142.863281 " clip-rule="nonzero"/></clipPath><clipPath id="22fdf37bfc"><path d="M 218.53125 138.113281 L 221.050781 138.113281 L 221.050781 140.640625 L 218.53125 140.640625 Z M 218.53125 138.113281 " clip-rule="nonzero"/></clipPath><clipPath id="2ade944497"><path d="M 219.792969 138.113281 C 219.097656 138.113281 218.53125 138.679688 218.53125 139.378906 C 218.53125 140.074219 219.097656 140.640625 219.792969 140.640625 C 220.488281 140.640625 221.050781 140.074219 221.050781 139.378906 C 221.050781 138.679688 220.488281 138.113281 219.792969 138.113281 Z M 219.792969 138.113281 " clip-rule="nonzero"/></clipPath><clipPath id="c551f7868b"><path d="M 219.792969 138.113281 C 219.097656 138.113281 218.53125 138.679688 218.53125 139.378906 C 218.53125 140.074219 219.097656 140.640625 219.792969 140.640625 C 220.488281 140.640625 221.050781 140.074219 221.050781 139.378906 C 221.050781 138.679688 220.488281 138.113281 219.792969 138.113281 Z M 219.792969 138.113281 " clip-rule="nonzero"/></clipPath><clipPath id="fbcae73ea1"><path d="M 122.3125 264.90625 L 124.832031 264.90625 L 124.832031 267.429688 L 122.3125 267.429688 Z M 122.3125 264.90625 " clip-rule="nonzero"/></clipPath><clipPath id="850771f41b"><path d="M 123.574219 264.90625 C 122.875 264.90625 122.3125 265.472656 122.3125 266.167969 C 122.3125 266.863281 122.875 267.429688 123.574219 267.429688 C 124.269531 267.429688 124.832031 266.863281 124.832031 266.167969 C 124.832031 265.472656 124.269531 264.90625 123.574219 264.90625 Z M 123.574219 264.90625 " clip-rule="nonzero"/></clipPath><clipPath id="92b964148e"><path d="M 123.574219 264.90625 C 122.875 264.90625 122.3125 265.472656 122.3125 266.167969 C 122.3125 266.863281 122.875 267.429688 123.574219 267.429688 C 124.269531 267.429688 124.832031 266.863281 124.832031 266.167969 C 124.832031 265.472656 124.269531 264.90625 123.574219 264.90625 Z M 123.574219 264.90625 " clip-rule="nonzero"/></clipPath><clipPath id="f4a7632789"><path d="M 179.777344 264.90625 L 182.292969 264.90625 L 182.292969 267.429688 L 179.777344 267.429688 Z M 179.777344 264.90625 " clip-rule="nonzero"/></clipPath><clipPath id="59e8087229"><path d="M 181.035156 264.90625 C 180.339844 264.90625 179.777344 265.472656 179.777344 266.167969 C 179.777344 266.863281 180.339844 267.429688 181.035156 267.429688 C 181.730469 267.429688 182.292969 266.863281 182.292969 266.167969 C 182.292969 265.472656 181.730469 264.90625 181.035156 264.90625 Z M 181.035156 264.90625 " clip-rule="nonzero"/></clipPath><clipPath id="aba887fe56"><path d="M 181.035156 264.90625 C 180.339844 264.90625 179.777344 265.472656 179.777344 266.167969 C 179.777344 266.863281 180.339844 267.429688 181.035156 267.429688 C 181.730469 267.429688 182.292969 266.863281 182.292969 266.167969 C 182.292969 265.472656 181.730469 264.90625 181.035156 264.90625 Z M 181.035156 264.90625 " clip-rule="nonzero"/></clipPath><clipPath id="1107ce2d91"><path d="M 141.40625 31.167969 L 143.921875 31.167969 L 143.921875 33.695312 L 141.40625 33.695312 Z M 141.40625 31.167969 " clip-rule="nonzero"/></clipPath><clipPath id="e6b6f61a77"><path d="M 142.664062 31.167969 C 141.964844 31.167969 141.40625 31.734375 141.40625 32.433594 C 141.40625 33.128906 141.964844 33.695312 142.664062 33.695312 C 143.359375 33.695312 143.921875 33.128906 143.921875 32.433594 C 143.921875 31.734375 143.359375 31.167969 142.664062 31.167969 Z M 142.664062 31.167969 " clip-rule="nonzero"/></clipPath><clipPath id="b7a6d39909"><path d="M 142.664062 31.167969 C 141.964844 31.167969 141.40625 31.734375 141.40625 32.433594 C 141.40625 33.128906 141.964844 33.695312 142.664062 33.695312 C 143.359375 33.695312 143.921875 33.128906 143.921875 32.433594 C 143.921875 31.734375 143.359375 31.167969 142.664062 31.167969 Z M 142.664062 31.167969 " clip-rule="nonzero"/></clipPath><clipPath id="bd7eb1785f"><path d="M 156.746094 31.167969 L 159.265625 31.167969 L 159.265625 33.695312 L 156.746094 33.695312 Z M 156.746094 31.167969 " clip-rule="nonzero"/></clipPath><clipPath id="7eb836db0f"><path d="M 158.007812 31.167969 C 157.3125 31.167969 156.746094 31.734375 156.746094 32.433594 C 156.746094 33.128906 157.3125 33.695312 158.007812 33.695312 C 158.703125 33.695312 159.265625 33.128906 159.265625 32.433594 C 159.265625 31.734375 158.703125 31.167969 158.007812 31.167969 Z M 158.007812 31.167969 " clip-rule="nonzero"/></clipPath><clipPath id="f815e9f54e"><path d="M 158.007812 31.167969 C 157.3125 31.167969 156.746094 31.734375 156.746094 32.433594 C 156.746094 33.128906 157.3125 33.695312 158.007812 33.695312 C 158.703125 33.695312 159.265625 33.128906 159.265625 32.433594 C 159.265625 31.734375 158.703125 31.167969 158.007812 31.167969 Z M 158.007812 31.167969 " clip-rule="nonzero"/></clipPath><clipPath id="d1b18e29d6"><path d="M 128.199219 25.75 L 130.71875 25.75 L 130.71875 28.277344 L 128.199219 28.277344 Z M 128.199219 25.75 " clip-rule="nonzero"/></clipPath><clipPath id="e020858ce3"><path d="M 129.457031 25.75 C 128.765625 25.75 128.199219 26.316406 128.199219 27.015625 C 128.199219 27.710938 128.765625 28.277344 129.457031 28.277344 C 130.152344 28.277344 130.71875 27.710938 130.71875 27.015625 C 130.71875 26.316406 130.152344 25.75 129.457031 25.75 Z M 129.457031 25.75 " clip-rule="nonzero"/></clipPath><clipPath id="0371ea5d5e"><path d="M 129.457031 25.75 C 128.765625 25.75 128.199219 26.316406 128.199219 27.015625 C 128.199219 27.710938 128.765625 28.277344 129.457031 28.277344 C 130.152344 28.277344 130.71875 27.710938 130.71875 27.015625 C 130.71875 26.316406 130.152344 25.75 129.457031 25.75 Z M 129.457031 25.75 " clip-rule="nonzero"/></clipPath><clipPath id="2930fdd5d9"><path d="M 169.132812 25.75 L 171.648438 25.75 L 171.648438 28.277344 L 169.132812 28.277344 Z M 169.132812 25.75 " clip-rule="nonzero"/></clipPath><clipPath id="40b4afab72"><path d="M 170.390625 25.75 C 169.695312 25.75 169.132812 26.316406 169.132812 27.015625 C 169.132812 27.710938 169.695312 28.277344 170.390625 28.277344 C 171.085938 28.277344 171.648438 27.710938 171.648438 27.015625 C 171.648438 26.316406 171.085938 25.75 170.390625 25.75 Z M 170.390625 25.75 " clip-rule="nonzero"/></clipPath><clipPath id="c2b04a5268"><path d="M 170.390625 25.75 C 169.695312 25.75 169.132812 26.316406 169.132812 27.015625 C 169.132812 27.710938 169.695312 28.277344 170.390625 28.277344 C 171.085938 28.277344 171.648438 27.710938 171.648438 27.015625 C 171.648438 26.316406 171.085938 25.75 170.390625 25.75 Z M 170.390625 25.75 " clip-rule="nonzero"/></clipPath><clipPath id="0b8184d2f8"><path d="M 151.261719 25.863281 L 153.78125 25.863281 L 153.78125 28.386719 L 151.261719 28.386719 Z M 151.261719 25.863281 " clip-rule="nonzero"/></clipPath><clipPath id="7925c5a6aa"><path d="M 152.523438 25.863281 C 151.828125 25.863281 151.261719 26.429688 151.261719 27.125 C 151.261719 27.820312 151.828125 28.386719 152.523438 28.386719 C 153.21875 28.386719 153.78125 27.820312 153.78125 27.125 C 153.78125 26.429688 153.21875 25.863281 152.523438 25.863281 Z M 152.523438 25.863281 " clip-rule="nonzero"/></clipPath><clipPath id="2b1fe8b14b"><path d="M 152.523438 25.863281 C 151.828125 25.863281 151.261719 26.429688 151.261719 27.125 C 151.261719 27.820312 151.828125 28.386719 152.523438 28.386719 C 153.21875 28.386719 153.78125 27.820312 153.78125 27.125 C 153.78125 26.429688 153.21875 25.863281 152.523438 25.863281 Z M 152.523438 25.863281 " clip-rule="nonzero"/></clipPath></defs><g clip-path="url(#080f7021a4)"></g><g clip-path="url(#d6c7cda66a)"></g><g clip-path="url(#723aa25702)"><g transform="matrix(0.575897, 0, 0, 0.577208, 279.837656, 8.596125)"></g></g><g clip-path="url(#cca4515eeb)"></g><path stroke-linecap="butt" transform="matrix(0, -0.586954, 0.58564, 0, 218.707334, 139.916395)" fill="none" stroke-linejoin="miter" d="M -0.00268053 2.000501 L 137.318974 2.000501 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(0, -0.586954, 0.58564, 0, 78.582801, 139.916395)" fill="none" stroke-linejoin="miter" d="M -0.00268053 1.999702 L 137.318974 1.999702 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(0, -0.586954, 0.58564, 0, 78.583553, 240.494786)" fill="none" stroke-linejoin="miter" d="M -0.00222721 1.998419 L 109.600871 1.998419 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(0, -0.586954, 0.58564, 0, 218.708124, 240.494786)" fill="none" stroke-linejoin="miter" d="M -0.00222721 1.999152 L 109.600871 1.999152 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(0.00000000102213, -0.586954, 0.58564, 0.00000000102443, 88.051943, 171.91945)" fill="none" stroke-linejoin="miter" d="M -0.00413077 1.999033 L 48.385214 1.999033 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(0, -0.586954, 0.58564, 0, 208.021233, 171.91945)" fill="none" stroke-linejoin="miter" d="M -0.00413077 1.998111 L 48.385214 1.998111 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(0.35202, -0.469085, 0.468034, 0.35281, 201.659797, 261.91194)" fill="none" stroke-linejoin="miter" d="M 1.265395 1.544511 C 17.42673 14.794652 33.582449 14.795434 49.737872 1.542858 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(0.365261, 0.458803, -0.457775, 0.366081, 80.033476, 238.84664)" fill="none" stroke-linejoin="miter" d="M 1.282952 1.53199 C 17.139034 14.780948 32.981218 14.78394 48.832388 1.533625 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(0.574323, -0.114828, 0.114571, 0.575612, 180.806382, 265.016227)" fill="none" stroke-linejoin="miter" d="M -0.000787693 2.000742 C 13.425775 1.998616 26.852338 1.996491 40.277598 2.000891 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><g clip-path="url(#e07e505129)"><path stroke-linecap="butt" transform="matrix(0.390553, 0.437376, -0.436396, 0.39143, 124.418629, 265.388114)" fill="none" stroke-linejoin="miter" d="M 0.00232567 1.999703 L 73.6848 1.998719 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/></g><g clip-path="url(#899531c961)"><path stroke-linecap="butt" transform="matrix(0.390052, -0.437825, 0.436844, 0.390928, 151.449349, 297.610856)" fill="none" stroke-linejoin="miter" d="M -0.000969131 2.00357 L 73.601493 1.999565 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/></g><path stroke-linecap="butt" transform="matrix(0.567066, 0.146647, -0.146319, 0.568339, 166.972651, 281.145657)" fill="none" stroke-linejoin="miter" d="M -0.0010023 1.998348 L 25.313702 1.9959 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(0.548194, -0.206513, 0.20605, 0.549425, 123.134889, 284.895671)" fill="none" stroke-linejoin="miter" d="M 0.00121639 1.996211 L 25.095992 2.00112 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(0.4579, 0.365923, -0.365103, 0.458928, 90.468987, 258.060456)" fill="none" stroke-linejoin="miter" d="M 0.00162548 2.003404 L 73.829419 1.995597 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(0.43555, -0.392376, 0.391497, 0.436528, 180.251952, 285.119799)" fill="none" stroke-linejoin="miter" d="M 0.00102818 1.999394 L 76.807243 1.999787 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(0, -0.586954, 0.58564, 0, 77.40897, 83.173303)" fill="none" stroke-linejoin="miter" d="M 0.00243286 2.003042 L 9.106631 2.003042 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(0, -0.586954, 0.58564, 0, 77.40897, 90.854264)" fill="none" stroke-linejoin="miter" d="M -0.00205236 2.003042 L 9.108801 2.003042 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(0, -0.586954, 0.58564, 0, 77.40897, 98.535225)" fill="none" stroke-linejoin="miter" d="M 0.000117525 2.003042 L 9.110971 2.003042 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(0, -0.586954, 0.58564, 0, 219.885077, 83.173303)" fill="none" stroke-linejoin="miter" d="M 0.00243286 1.997151 L 9.106631 1.997151 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(0, -0.586954, 0.58564, 0, 219.885077, 90.854264)" fill="none" stroke-linejoin="miter" d="M -0.00205236 1.997151 L 9.108801 1.997151 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(0, -0.586954, 0.58564, 0, 219.885077, 98.535225)" fill="none" stroke-linejoin="miter" d="M 0.000117525 1.997151 L 9.110971 1.997151 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(0, -0.586954, 0.58564, 0, 77.40897, 203.703583)" fill="none" stroke-linejoin="miter" d="M 0.000779539 2.003042 L 9.111633 2.003042 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(0, -0.586954, 0.58564, 0, 77.40897, 211.398018)" fill="none" stroke-linejoin="miter" d="M -0.000715091 2.003042 L 9.110138 2.003042 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(0, -0.586954, 0.58564, 0, 77.40897, 219.092451)" fill="none" stroke-linejoin="miter" d="M -0.0022138 2.003042 L 9.108639 2.003042 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(0, -0.586954, 0.58564, 0, 219.876061, 203.703583)" fill="none" stroke-linejoin="miter" d="M 0.000779539 1.999206 L 9.111633 1.999206 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(0, -0.586954, 0.58564, 0, 219.885077, 211.398018)" fill="none" stroke-linejoin="miter" d="M -0.000715091 1.997151 L 9.110138 1.997151 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(0, -0.586954, 0.58564, 0, 219.894091, 219.092451)" fill="none" stroke-linejoin="miter" d="M -0.0022138 1.9951 L 9.108639 1.9951 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(0.523042, -0.264031, 0.26344, 0.524217, 79.020673, 176.377881)" fill="none" stroke-linejoin="miter" d="M -0.000624936 1.998668 L 19.91055 1.997442 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(0.523042, -0.264031, 0.26344, 0.524217, 209.160045, 143.585311)" fill="none" stroke-linejoin="miter" d="M 0.00159125 1.999024 L 19.909772 2.003742 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(-0.544542, -0.216002, 0.215518, -0.545765, 219.581895, 177.44255)" fill="none" stroke-linejoin="miter" d="M 0.0040336 2.004569 L 19.908544 1.999933 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(-0.544542, -0.216002, 0.215518, -0.545765, 89.30569, 145.21639)" fill="none" stroke-linejoin="miter" d="M -0.00255803 2.000757 L 19.910604 1.999855 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(-0.00496296, 0.586933, -0.585619, -0.0049741, 84.902079, 141.830258)" fill="none" stroke-linejoin="miter" d="M 0.0000104236 2.000638 L 57.30929 2.001889 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(-0.00496296, 0.586933, -0.585619, -0.0049741, 217.112231, 141.82032)" fill="none" stroke-linejoin="miter" d="M 0.00362013 1.999266 L 57.306245 2.000574 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(-0.548288, 0.206261, -0.205799, -0.549519, 125.236393, 37.742278)" fill="none" stroke-linejoin="miter" d="M -0.000643876 2.004515 L 74.187882 1.999987 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(0.543546, 0.218507, -0.218017, 0.544766, 176.247008, 35.417548)" fill="none" stroke-linejoin="miter" d="M 0.00288309 2.000187 L 75.413883 2.00508 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(-0.318703, 0.49243, -0.491327, -0.319418, 87.224785, 52.131994)" fill="none" stroke-linejoin="miter" d="M 0.75306 3.848826 C 6.838484 1.380248 12.924942 1.383574 19.008805 3.85321 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(-0.256893, -0.52747, 0.526288, -0.25747, 218.321256, 61.57893)" fill="none" stroke-linejoin="miter" d="M 0.768474 3.587156 C 5.874791 1.470435 10.984534 1.470731 16.088798 3.59112 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(-0.564349, -0.156824, 0.156473, -0.565616, 165.462871, 35.722435)" fill="none" stroke-linejoin="miter" d="M 0.00453253 2.001145 L 13.764077 1.998355 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(-0.561717, 0.166044, -0.165672, -0.562978, 142.989773, 33.850799)" fill="none" stroke-linejoin="miter" d="M -0.00388456 2.002739 L 13.368068 2.005559 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(-0.265395, 0.523225, -0.522052, -0.265991, 130.496437, 27.779841)" fill="none" stroke-linejoin="miter" d="M 0.0026368 1.99714 L 19.080668 2.003255 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(0.368272, 0.456378, -0.455356, 0.369099, 130.367832, 26.508524)" fill="none" stroke-linejoin="miter" d="M 0.00424747 2.00363 L 17.321892 2.000777 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(-0.302229, -0.502755, 0.501628, -0.302908, 175.788685, 38.443731)" fill="none" stroke-linejoin="miter" d="M -0.000277263 1.994093 L 21.201397 1.99712 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(0.359938, -0.463009, 0.461972, 0.360746, 163.671872, 34.030329)" fill="none" stroke-linejoin="miter" d="M -0.000870052 2.004663 L 16.717379 2.000532 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><g clip-path="url(#721e6998c0)"><path stroke-linecap="butt" transform="matrix(0.243645, -0.533747, 0.532551, 0.244192, 141.595898, 32.523791)" fill="none" stroke-linejoin="miter" d="M 0.00010703 1.998365 L 32.980509 2.005039 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/></g><g clip-path="url(#3f2dbbbbd3)"><path stroke-linecap="butt" transform="matrix(-0.232014, -0.538927, 0.53772, -0.232535, 157.071244, 33.185169)" fill="none" stroke-linejoin="miter" d="M -0.00254262 1.994899 L 32.118755 2.001166 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/></g><path stroke-linecap="butt" transform="matrix(0, -0.586954, 0.58564, 0, 72.308794, 240.492479)" fill="none" stroke-linejoin="miter" d="M 0.000495863 2.000676 L 310.514877 2.000676 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(0, -0.586954, 0.58564, 0, 225.165842, 242.05409)" fill="none" stroke-linejoin="miter" d="M -0.00101865 2.004649 L 310.513362 2.004649 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><g clip-path="url(#a0eb6b025d)"><path stroke-linecap="butt" transform="matrix(-0.475312, -0.342897, 0.342129, -0.476379, 138.838411, 305.417456)" fill="none" stroke-linejoin="miter" d="M 0.757206 25.980498 C 78.813365 -5.990037 130.609041 -5.995882 156.150483 25.983065 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/></g><g clip-path="url(#686494bb4b)"><path stroke-linecap="butt" transform="matrix(0.472412, -0.346899, 0.346122, 0.473473, 155.30982, 292.219737)" fill="none" stroke-linejoin="miter" d="M 0.847976 1.807233 C 70.97027 34.587717 120.359191 34.58804 149.029434 1.810716 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/></g><g clip-path="url(#e151f10fda)"><path stroke-linecap="butt" transform="matrix(-0.541999, 0.222334, -0.221835, -0.543216, 151.142617, 20.131628)" fill="none" stroke-linejoin="miter" d="M 0.000651768 1.997178 L 129.329305 2.004721 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/></g><g clip-path="url(#8d4528caef)"><path stroke-linecap="butt" transform="matrix(-0.54085, -0.225126, 0.224622, -0.542064, 218.987223, 48.838655)" fill="none" stroke-linejoin="miter" d="M -0.00122375 2.001654 L 127.971924 1.998869 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/></g><path stroke-linecap="butt" transform="matrix(-0.336534, 0.480366, -0.47929, -0.337289, 82.867642, 47.433976)" fill="none" stroke-linejoin="miter" d="M 1.062237 1.757173 C 8.648267 6.504137 16.76315 6.503171 25.406887 1.754275 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(-0.300876, -0.503569, 0.502441, -0.301552, 225.795451, 61.103044)" fill="none" stroke-linejoin="miter" d="M 1.043365 1.708293 C 10.136569 7.26241 18.531565 7.259443 26.215788 1.707416 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><path stroke-linecap="butt" transform="matrix(0.578712, 0.0900124, -0.0898108, 0.580011, 95.840161, 260.705821)" fill="none" stroke-linejoin="miter" d="M -0.000295305 2.002362 C 15.935995 2.000863 31.865695 2.000386 47.795394 1.999909 " stroke="var(--frame, #f16800)" stroke-width="4" stroke-opacity="1" stroke-miterlimit="4"/><g clip-path="url(#0262bf7f5b)"><g clip-path="url(#ff296698a7)"><g clip-path="url(#dc32d14e33)"></g></g></g><g clip-path="url(#941d7e98e6)"><g clip-path="url(#fec8ea67e4)"><g clip-path="url(#84dbf39147)"></g></g></g><g clip-path="url(#91b1f17132)"><g clip-path="url(#63c751c5bb)"><g clip-path="url(#01d37cd970)"></g></g></g><g clip-path="url(#2ec22623b1)"><g clip-path="url(#8a70d64b2e)"><g clip-path="url(#823f4ba510)"></g></g></g><g clip-path="url(#e138a583ef)"><g clip-path="url(#708c6ccb82)"><g clip-path="url(#f2acf54987)"></g></g></g><g clip-path="url(#8e9f42523a)"><g clip-path="url(#d5aaa50d5e)"><g clip-path="url(#c0db540ec6)"></g></g></g><g clip-path="url(#22fdf37bfc)"><g clip-path="url(#2ade944497)"><g clip-path="url(#c551f7868b)"></g></g></g><g clip-path="url(#fbcae73ea1)"><g clip-path="url(#850771f41b)"><g clip-path="url(#92b964148e)"></g></g></g><g clip-path="url(#f4a7632789)"><g clip-path="url(#59e8087229)"><g clip-path="url(#aba887fe56)"></g></g></g><g clip-path="url(#1107ce2d91)"><g clip-path="url(#e6b6f61a77)"><g clip-path="url(#b7a6d39909)"></g></g></g><g clip-path="url(#bd7eb1785f)"><g clip-path="url(#7eb836db0f)"><g clip-path="url(#f815e9f54e)"></g></g></g><g clip-path="url(#d1b18e29d6)"><g clip-path="url(#e020858ce3)"><g clip-path="url(#0371ea5d5e)"></g></g></g><g clip-path="url(#2930fdd5d9)"><g clip-path="url(#40b4afab72)"><g clip-path="url(#c2b04a5268)"></g></g></g><path stroke-linecap="butt" transform="matrix(0.58564, 0, 0, 0.586954, 98.021015, 173.419925)" fill="none" stroke-linejoin="miter" d="M -0.00253381 0.502455 L 173.118817 0.502455 " stroke="var(--frame, #f16800)" stroke-width="1" stroke-opacity="1" stroke-miterlimit="4"/><g clip-path="url(#0b8184d2f8)"><g clip-path="url(#7925c5a6aa)"><g clip-path="url(#2b1fe8b14b)"></g></g></g></svg>
+
+      <!-- Mørk skjold-baggrund (clip-path i form af skjoldet) -->
+      <div class="card-bg-effects"></div>
+
+      <!-- Dynamisk kortindhold -->
+      <div class="card-content">
+
+        <!-- Venstre top: OVR + position -->
+        <div class="card-meta">
+          <div class="card-ovr" id="cardOvr">75</div>
+          <div class="card-pos" id="cardPos">MID</div>
+        </div>
+
+        <!-- Højre top: ikoner (spejler OVR-blokken) -->
+        <div class="card-top-right">
+          <svg class="card-icon" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg"><circle cx="6" cy="6" r="4.5" fill="none" stroke="var(--frame,#c9a800)" stroke-width="1.5"/><circle cx="6" cy="6" r="1.8" fill="var(--frame,#c9a800)"/></svg>
+          <svg class="card-icon" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg"><path d="M6 1.2L7.4 4.6L11 5.1L8.5 7.5L9.1 11L6 9.4L2.9 11L3.5 7.5L1 5.1L4.6 4.6Z" fill="var(--frame,#c9a800)"/></svg>
+        </div>
+
+        <!-- Center: Spillerbillede / fallback-silhuet -->
+        <div class="card-player-zone">
+          <div class="card-player-img-wrap">
+            <img id="cardPlayerImg"
+                 src="assets/Card/silhouette.png"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
+                 alt="Spiller"
+                 class="card-player-img" />
+            <svg class="card-player-fallback" style="display:none"
+                 viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="50" cy="22" rx="15" ry="17" fill="currentColor" opacity="0.38"/>
+              <path d="M28 130 Q32 68 50 60 Q68 68 72 130Z" fill="currentColor" opacity="0.32"/>
+              <path d="M34 88 L18 110 M66 88 L82 110"
+                    stroke="currentColor" stroke-width="7"
+                    stroke-linecap="round" opacity="0.28"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Spillernavn + tagline -->
+        <div class="card-name-wrap">
+          <div class="card-name" id="cardName">SPILLERNAVN</div>
+          <div class="card-tagline" id="cardTagline">Din spillertype</div>
+        </div>
+
+        <!-- Stats: label øverst, tal nedenunder -->
+        <div class="card-stats" id="cardStats">
+          <div class="stat"><span class="sl" id="s1l">PAS</span><span class="sv" id="s1v">&#x2014;</span></div>
+          <div class="stat"><span class="sl" id="s2l">DRI</span><span class="sv" id="s2v">&#x2014;</span></div>
+          <div class="stat"><span class="sl" id="s3l">SHO</span><span class="sv" id="s3v">&#x2014;</span></div>
+          <div class="stat"><span class="sl" id="s4l">VIS</span><span class="sv" id="s4v">&#x2014;</span></div>
+          <div class="stat"><span class="sl" id="s5l">FYS</span><span class="sv" id="s5v">&#x2014;</span></div>
+          <div class="stat"><span class="sl" id="s6l">DEF</span><span class="sv" id="s6v">&#x2014;</span></div>
+        </div>
+
+        <!-- Tier-badge i bund-spidsen -->
+        <div class="tier-badge" id="tierBadge">GOLD</div>
+
+      </div><!-- /card-content -->
+    </div><!-- /card-wrapper -->
+  </section>
+  <!-- ===== /FOOTBALLIQ SPILLERKORT ===== -->
+
+
+  <!-- PROGRESSION -->
+  <div class="level-section">
+    <p class="level-section-label">DIT NIVEAU</p>
+    <div class="level-progression">
+      <div class="level-track"><div class="level-track-fill" id="level-track-fill"></div></div>
+      <div class="level-steps">
+
+        <div class="level-step" data-level="rookie">
+          <div class="shield-wrap">
+            <svg width="34" height="40" viewBox="0 0 40 47" fill="none">
+              <path d="M20,2 L38,8 L38,24 Q38,38 20,45 Q2,38 2,24 L2,8 Z" fill="#1a0800" stroke="#FF6B1A" stroke-width="2"/>
+              <text x="20" y="30" text-anchor="middle" font-size="11" fill="#FF6B1A" font-family="sans-serif" font-weight="bold">★★</text>
+            </svg>
+          </div>
+          <span class="step-name">Rookie</span>
+          <span class="step-desc">Quiz gennemført</span>
+        </div>
+
+        <div class="level-step" data-level="semi-pro">
+          <div class="shield-wrap">
+            <svg width="34" height="40" viewBox="0 0 40 47" fill="none">
+              <path d="M20,2 L38,8 L38,24 Q38,38 20,45 Q2,38 2,24 L2,8 Z" fill="#161616" stroke="#9ca3af" stroke-width="2"/>
+              <circle cx="20" cy="26" r="9" fill="none" stroke="#9ca3af" stroke-width="1.5"/>
+              <circle cx="20" cy="26" r="4" fill="#9ca3af"/>
+            </svg>
+          </div>
+          <span class="step-name">Semi-Pro</span>
+          <span class="step-desc">Avanceret quiz</span>
+        </div>
+
+        <div class="level-step" data-level="academy">
+          <div class="shield-wrap">
+            <svg width="34" height="40" viewBox="0 0 40 47" fill="none">
+              <path d="M20,2 L38,8 L38,24 Q38,38 20,45 Q2,38 2,24 L2,8 Z" fill="#1a1400" stroke="#FFD700" stroke-width="2"/>
+              <text x="20" y="33" text-anchor="middle" font-size="17" fill="#FFD700" font-family="sans-serif">★</text>
+            </svg>
+          </div>
+          <span class="step-name">Academy Star</span>
+          <span class="step-desc">Træningsplan</span>
+        </div>
+
+        <div class="level-step" data-level="elite">
+          <div class="shield-wrap">
+            <svg width="34" height="40" viewBox="0 0 40 47" fill="none">
+              <path d="M20,2 L38,8 L38,24 Q38,38 20,45 Q2,38 2,24 L2,8 Z" fill="#080a1a" stroke="#3B82F6" stroke-width="2"/>
+              <polygon points="20,14 29,26 20,38 11,26" fill="rgba(59,130,246,0.28)" stroke="#3B82F6" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <span class="step-name">Elite</span>
+          <span class="step-desc">Dim. over 80</span>
+        </div>
+
+        <div class="level-step" data-level="legend">
+          <div class="shield-wrap">
+            <svg width="34" height="40" viewBox="0 0 40 47" fill="none">
+              <path d="M20,2 L38,8 L38,24 Q38,38 20,45 Q2,38 2,24 L2,8 Z" fill="#0d0814" stroke="#8B5CF6" stroke-width="2"/>
+              <polygon points="10,32 10,22 15,27 20,18 25,27 30,22 30,32" fill="#8B5CF6"/>
+              <rect x="9" y="32" width="22" height="4" rx="1" fill="#8B5CF6"/>
+            </svg>
+          </div>
+          <span class="step-name">Legend</span>
+          <span class="step-desc">Alle dim. over 90</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM SECTION -->
+  <div class="bottom-section">
+    <p class="type-label">Din spillertype</p>
+    <div class="type-row">
+      <span class="type-emoji" id="bottom-emoji">💥</span>
+      <span class="type-name" id="bottom-name">Bulldozeren</span>
+    </div>
+    <p class="type-desc" id="player-desc"></p>
+    <button class="desc-expand-btn" id="desc-expand-btn" aria-expanded="false" hidden>Læs mere ▾</button>
+
+    <div class="rolemodel-row">
+      <div class="rolemodel-avatars" id="rolemodel-avatars">
+        <div class="rolemodel-avatar">
+          <svg viewBox="0 0 40 50" width="38" height="48" style="filter:blur(1.5px)"><circle cx="20" cy="11" r="8" fill="rgba(140,70,200,0.75)"/><path d="M6,42 Q6,26 20,26 Q34,26 34,42" fill="rgba(140,70,200,0.75)"/></svg>
+          <span class="avatar-lock">🔒</span>
+        </div>
+        <div class="rolemodel-avatar">
+          <svg viewBox="0 0 40 50" width="38" height="48" style="filter:blur(1.5px)"><circle cx="20" cy="11" r="8" fill="rgba(140,70,200,0.75)"/><path d="M6,42 Q6,26 20,26 Q34,26 34,42" fill="rgba(140,70,200,0.75)"/></svg>
+          <span class="avatar-lock">🔒</span>
+        </div>
+        <div class="rolemodel-avatar">
+          <svg viewBox="0 0 40 50" width="38" height="48" style="filter:blur(1.5px)"><circle cx="20" cy="11" r="8" fill="rgba(140,70,200,0.75)"/><path d="M6,42 Q6,26 20,26 Q34,26 34,42" fill="rgba(140,70,200,0.75)"/></svg>
+          <span class="avatar-lock">🔒</span>
+        </div>
+      </div>
+      <span class="rolemodel-text">
+        Dine rollemodeller er låst — lås op med avanceret quiz
+      </span>
+    </div>
+
+    <div class="cta-stack">
+      <button class="btn-primary" onclick="window.location.href='index.html'">Start dagens udfordring →</button>
+      <button class="btn-secondary" disabled aria-disabled="true">🔒 Avanceret quiz — Kommer snart</button>
+    </div>
+    <div class="no-quiz-cta">
+      <p class="no-quiz-msg">Tag quizzen for at se din profil</p>
+      <button class="btn-primary" onclick="window.location.href='index.html#quiz-page'">Tag Quiz 1 →</button>
+    </div>
+  </div>
+
+  </div><!-- /result-hero-wrap -->
+
+  <div class="sep sep-dna-divider"></div>
+
+  <!-- DNA SECTION -->
+  <div class="dna-section" id="dna-section">
+
+    <!-- dna-top-band: stadionbaggrund KUN bag overskrift + radar -->
+    <div class="dna-top-band">
+      <div class="dna-top-inner">
+        <p class="dna-eyebrow">
+          <svg width="12" height="16" viewBox="0 0 12 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M2,1 C5,4 9,6 10,8 C9,10 5,12 2,15"/>
+            <path d="M10,1 C7,4 3,6 2,8 C3,10 7,12 10,15"/>
+            <line x1="4" y1="5.5" x2="8" y2="5.5"/>
+            <line x1="4" y1="10.5" x2="8" y2="10.5"/>
+          </svg>
+          NLA PLAYER DNA
+        </p>
+        <h2 class="dna-heading">DIT DNA. <span class="dna-heading-accent">DIN FORSKEL.</span></h2>
+        <p class="dna-subtext">Opdag det, der gør dit spil til dit eget.</p>
+
+        <!-- 8-akset interaktiv radar -->
+        <div id="radar-svg-wrap" role="img" aria-label="DNA radar diagram med 8 dimensioner"></div>
+        <p class="dna-hint-tap">Tryk på en egenskab for at udforske den.</p>
+        <p id="dna-quiz-style-note" class="dna-quiz-style-note" hidden>Quizzen viser din spillestil, ikke dit niveau.</p>
+        <p id="dna-old-radar-note" class="dna-old-radar-note" hidden>Beregnet ud fra et ældre quizresultat.</p>
+      </div>
+    </div><!-- /dna-top-band -->
+
+    <!-- Valgt egenskab: kompakt panel — vises kun når en egenskab er valgt -->
+    <div class="dna-insight-row" id="dna-insight-row" hidden>
+      <!-- Ikon + indhold: fyldes af JS -->
+      <div class="dna-explain" id="dna-explain" aria-live="polite"></div>
+      <!-- Feedback: statisk HTML -->
+      <div class="dna-feedback" id="dna-feedback-wrap">
+        <p class="dna-feedback-q">Kan du genkende dig selv?</p>
+        <div class="dna-feedback-btns" role="group" aria-label="Svar på DNA-genkendelse">
+          <button class="dna-fb-btn" data-val="yes"    aria-pressed="false">Ja, det er mig</button>
+          <button class="dna-fb-btn" data-val="partly" aria-pressed="false">Delvist</button>
+          <button class="dna-fb-btn" data-val="no"     aria-pressed="false">Nej</button>
+        </div>
+        <div class="dna-feedback-note" id="dna-feedback-note" hidden>
+          <label for="dna-feedback-text" class="dna-feedback-note-label">Hvad passer ikke?</label>
+          <textarea id="dna-feedback-text" class="dna-feedback-textarea"
+                    maxlength="300" rows="3"
+                    placeholder="Valgfrit — skriv hvis du vil"></textarea>
+          <button class="dna-feedback-save" id="dna-feedback-save">Gem svar</button>
+        </div>
+        <p class="dna-feedback-confirm" id="dna-feedback-confirm" hidden aria-live="polite">
+          Tak for dit svar — gemt lokalt på denne enhed.
+        </p>
+      </div>
+    </div><!-- /dna-insight-row -->
+
+    <!-- Spillersignatur -->
+    <div class="identity-wrap">
+      <p class="identity-eyebrow">DIN SPILLERSIGNATUR</p>
+      <p class="identity-words" id="identity-words"></p>
+      <p class="identity-text"  id="identity-text"></p>
+      <div class="identity-boot-slot" aria-hidden="true"></div>
+    </div>
+
+    <!-- 8 klikbare egenskabskort -->
+    <div class="dna-grid" id="dna-grid"></div>
+
+
+    <!-- DNA-mission: horisontal panel med lilla kant -->
+    <div class="dna-mission" id="dna-mission-wrap">
+      <div class="dna-mission-icon-col" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
+      </div>
+      <div class="dna-mission-content">
+        <p class="dna-mission-label">DIN NÆSTE MISSION</p>
+        <p class="dna-mission-title" id="dna-mission-title">Din næste mission er på vej</p>
+        <p class="dna-mission-coming">Personlige missioner kommer snart.</p>
+      </div>
+      <div class="dna-mission-action">
+        <button class="dna-mission-btn" id="dna-mission-open" disabled aria-disabled="true">Kommer snart</button>
+      </div>
+    </div>
+
+    <!-- Del mit DNA -->
+    <button class="dna-share-btn" id="dna-share">Del mit DNA ↗</button>
+
+    <p class="dna-footer-note">Din profil er et udgangspunkt — ikke en grænse.</p>
+
+  </div><!-- /dna-section -->
+
+  <div class="sep"></div>
+
+  <!-- CHALLENGE -->
+  <div class="challenge-section">
+    <h2 class="challenge-title">Din første udfordring er klar</h2>
+    <div class="challenge-card">
+      <p class="challenge-card-text" id="challenge-text">Vind 10 dueller i træning eller kamp denne uge.</p>
+      <p class="challenge-card-sub" id="challenge-sub">Personlig udfordring · Bulldozeren · 7 dage</p>
+    </div>
+    <div class="xp-row">
+      <span class="xp-badge">+150 XP</span>
+      <div class="progress-track"><div class="progress-fill" style="width:0%"></div></div>
+      <span class="progress-label">0 / 10</span>
+    </div>
+    <p class="xp-note">500 XP giver kortopgradering</p>
+    <button class="btn-green" onclick="window.location.href='index.html'">Start udfordring →</button>
+    <div class="login-hint">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+      Log ind for at gemme dine fremskridt
+    </div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- PREMIUM -->
+  <div class="premium-section">
+    <h2 class="premium-title">Vil du udvikle dig hurtigere?</h2>
+    <p class="premium-sub">Få adgang til avancerede analyser, personlige træningsplaner og professionelle værktøjer.</p>
+    <div class="features-grid">
+      <div class="feature-item"><span class="feature-check">✓</span>Personlig træningsplan</div>
+      <div class="feature-item"><span class="feature-check">✓</span>Avanceret DNA-analyse</div>
+      <div class="feature-item highlight"><span class="feature-check">✓</span>Rollemodeller</div>
+      <div class="feature-item"><span class="feature-check">✓</span>Spillersammenligninger</div>
+      <div class="feature-item"><span class="feature-check">✓</span>Ugentlige udfordringer</div>
+      <div class="feature-item"><span class="feature-check">✓</span>Ingen reklamer</div>
+    </div>
+    <p class="premium-price">29 kr<span> / md</span></p>
+    <button class="btn-purple" onclick="window.location.href='index.html'">Lås op for Premium — 29 kr/md →</button>
+    <button class="btn-outlined-dark">Se hvad der er inkluderet</button>
+  </div>
+
+  <div class="sep"></div>
+
+  <div class="actions-row">
+    <button class="btn-action" id="btn-share-card" onclick="alert('Del dit kort')">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+      </svg>
+      Del dit kort
+    </button>
+    <button class="btn-action" disabled aria-disabled="true">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+      Avanceret quiz — Kommer snart
+    </button>
+    <button class="btn-action" onclick="window.location.href='index.html'">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+      </svg>
+      Se Premium
+    </button>
+  </div>
+
+</div>
+
+<script>
+  // REMOVE BEFORE LAUNCH
+  window.toggleTierMenu = function() {
+    const menu = document.getElementById('tier-menu');
+    menu.style.display =
+      menu.style.display === 'none' ? 'flex' : 'none';
+  };
+
+  // REMOVE BEFORE LAUNCH
+  window.setPreviewTier = function(tier) {
+    var badges = { bronze:'★ BRONZE', silver:'★ SILVER', gold:'★ GOLD', elite:'★ ELITE', legend:'👑 LEGEND' };
+    if (!badges[tier]) return;
+
+    // Set data-tier — all colors are driven by CSS variables on [data-tier]
+    var card = document.querySelector('.player-card');
+    if (card) card.setAttribute('data-tier', tier);
+    document.getElementById('playerCard')?.setAttribute('data-tier', tier);
+
+    // Update badge text
+    var badge = document.getElementById('tierBadge');
+    if (badge) badge.textContent = badges[tier];
+
+    // Clear any residual dynamic style injection from old architecture
+    var oldStyle = document.getElementById('dynamic-tier');
+    if (oldStyle) oldStyle.textContent = '';
+
+    var menu = document.getElementById('tier-menu');
+    if (menu) menu.style.display = 'none';
+  };
+
+  // ── PLAYER TYPE DATA ──────────────────────────────────────────────────────────
+  var PLAYER_TYPES = {
+    maestro: {
+      name:'Maestro', emoji:'🎼',
+      longDesc:'Maestro er spilleren, der får hele holdet til at spille efter sin rytme. Han behøver ikke være den hurtigste, stærkeste eller mest spektakulære spiller på banen. Hans største våben er hans exceptionelle spilforståelse og evne til at kontrollere kampen — at se muligheder, før de opstår, og vide præcis, hvornår spillet skal sættes op i tempo.',
+      pros:['Kevin De Bruyne','Toni Kroos','Xavi'],
+      stats:[{l:'Offensiv styring',v:95},{l:'Spilforståelse',v:92},{l:'Holdmentalitet',v:88},{l:'Kreativitet',v:82},{l:'Positionering',v:78},{l:'Kondition',v:74}],
+      tier:'elite',
+      weights:{exp:.02,cond:.08,str:.02,duel:.03,styring:.32,taktik:.05,pos:.10,kreativ:.12,drib:.05,hold:.18,instinct:.00,finish:.02,reflex:.01}
+    },
+    ghost: {
+      name:'Ghost', emoji:'👻',
+      longDesc:'Ghost er spilleren, som modstanderne mister af syne — indtil det er for sent. Ghost ved præcis, hvornår han skal bevæge sig, og endnu vigtigere, hvornår han skal vente. Han placerer sig intelligent uden for modstandernes opmærksomhed og bevæger sig ubemærket ind i farlige områder.',
+      pros:['Thomas Müller','Roberto Firmino','Filippo Inzaghi'],
+      stats:[{l:'Positionering',v:97},{l:'Offensiv styring',v:82},{l:'Defensiv forståelse',v:75},{l:'Kondition',v:72},{l:'Kreativitet',v:68},{l:'Holdmentalitet',v:62}],
+      tier:'gold',
+      weights:{exp:.04,cond:.07,str:.03,duel:.00,styring:.18,taktik:.05,pos:.41,kreativ:.07,drib:.07,hold:.03,instinct:.04,finish:.00,reflex:.01}
+    },
+    rocket: {
+      name:'Rocket', emoji:'🚀',
+      longDesc:'Rocket er spilleren, der kan ændre en kamp på få sekunder med sin eksplosive fart. Rocket elsker plads. Når han får muligheden for at angribe et åbent område, tøver han sjældent — og selv uden bold udgør han en konstant trussel med sin acceleration.',
+      pros:['Kylian Mbappé','Vinícius Jr.','Lamine Yamal'],
+      stats:[{l:'Eksplosivitet',v:97},{l:'Positionering',v:78},{l:'Boldføring',v:74},{l:'Kondition',v:72},{l:'Offensiv styring',v:70},{l:'Duelmentalitet',v:68}],
+      tier:'gold',
+      weights:{exp:.40,cond:.08,str:.05,duel:.08,styring:.08,taktik:.02,pos:.12,kreativ:.05,drib:.07,hold:.02,instinct:.00,finish:.00,reflex:.03}
+    },
+    gladiator: {
+      name:'Gladiator', emoji:'🛡️',
+      longDesc:'Gladiator er spilleren, der aldrig trækker sig fra en kamp. Han elsker dueller — søger konfrontationen, presser aggressivt og går helhjertet ind i nærkampe. For Gladiator handler fodbold ikke kun om at være den dygtigste — det handler om at vise modstanderen at intet gives væk gratis.',
+      pros:['Didier Drogba','Roy Keane','Dusan Vlahovic'],
+      stats:[{l:'Duelmentalitet',v:97},{l:'Styrke',v:85},{l:'Kondition',v:80},{l:'Eksplosivitet',v:72},{l:'Positionering',v:68},{l:'Holdmentalitet',v:65}],
+      tier:'silver',
+      weights:{exp:.08,cond:.10,str:.20,duel:.40,styring:.03,taktik:.05,pos:.07,kreativ:.00,drib:.02,hold:.03,instinct:.00,finish:.00,reflex:.02}
+    },
+    magician: {
+      name:'Magician', emoji:'🎩',
+      longDesc:'Magician er spilleren, der ser muligheder, som andre ikke engang havde forestillet sig. Hvor andre spillere ser en lukket afleveringsvej, ser Magician en mulighed. Han tænker anderledes, improviserer og overrasker med handlinger, som ingen havde forudset.',
+      pros:['Lionel Messi','Neymar','Gianfranco Zola'],
+      stats:[{l:'Kreativitet',v:97},{l:'Boldføring',v:88},{l:'Offensiv styring',v:80},{l:'Positionering',v:72},{l:'Eksplosivitet',v:68},{l:'Afslutning',v:65}],
+      tier:'elite',
+      weights:{exp:.05,cond:.05,str:.02,duel:.00,styring:.15,taktik:.02,pos:.08,kreativ:.40,drib:.18,hold:.02,instinct:.00,finish:.03,reflex:.00}
+    },
+    commander: {
+      name:'Commander', emoji:'🏰',
+      longDesc:'Commander er spilleren, der skaber orden, når andre ser kaos. Hvor andre fokuserer på bolden, ser Commander det større billede — opdager farlige rum, læser modstanderens bevægelser og sørger for, at holdet står rigtigt, før situationen bliver farlig.',
+      pros:['Rodri','Virgil van Dijk','Franco Baresi'],
+      stats:[{l:'Defensiv forståelse',v:97},{l:'Positionering',v:85},{l:'Holdmentalitet',v:82},{l:'Kondition',v:76},{l:'Offensiv styring',v:68},{l:'Styrke',v:66}],
+      tier:'gold',
+      weights:{exp:.02,cond:.10,str:.05,duel:.05,styring:.05,taktik:.30,pos:.18,kreativ:.03,drib:.02,hold:.15,instinct:.00,finish:.02,reflex:.03}
+    },
+    engine: {
+      name:'Engine', emoji:'⚙️',
+      longDesc:'Engine er spilleren, der aldrig stopper med at arbejde. Hvor andre begynder at miste energi, fortsætter Engine. Han er overalt — frem til angrebet, tilbage til forsvaret. Hans styrke ligger i de hundredvis af små handlinger, der får holdet til at fungere.',
+      pros:["N'Golo Kanté",'Jude Bellingham','James Milner'],
+      stats:[{l:'Kondition',v:97},{l:'Holdmentalitet',v:88},{l:'Duelmentalitet',v:82},{l:'Eksplosivitet',v:72},{l:'Offensiv styring',v:68},{l:'Positionering',v:64}],
+      tier:'silver',
+      weights:{exp:.07,cond:.35,str:.07,duel:.12,styring:.07,taktik:.04,pos:.05,kreativ:.02,drib:.02,hold:.18,instinct:.00,finish:.00,reflex:.01}
+    },
+    bulldozer: {
+      name:'Bulldozer', emoji:'🦬',
+      longDesc:'Bulldozer er spilleren, som modstanderne ganske enkelt har svært ved at flytte. Når han først har placeret sin krop mellem modstanderen og bolden, kan det føles næsten umuligt at få bolden fra ham. Hans styrke, balance og kropspositionering gør ham til en magtfaktor.',
+      pros:['Romelu Lukaku','Adebayo Akinfenwa','Olivier Giroud'],
+      stats:[{l:'Styrke',v:97},{l:'Duelmentalitet',v:85},{l:'Eksplosivitet',v:74},{l:'Kondition',v:72},{l:'Positionering',v:68},{l:'Holdmentalitet',v:62}],
+      tier:'silver',
+      weights:{exp:.10,cond:.08,str:.42,duel:.18,styring:.03,taktik:.03,pos:.07,kreativ:.00,drib:.03,hold:.03,instinct:.00,finish:.00,reflex:.03}
+    },
+    spider: {
+      name:'Spider', emoji:'🕷️',
+      longDesc:'Spider er spilleren, der når bolde, som andre spillere ikke engang ville forsøge at nå. Med en usædvanlig kombination af rækkevidde, reflekser, smidighed og intelligent positionering dækker Spider et ekstraordinært stort område — som markspiller eller som målmand.',
+      pros:['Marc-André ter Stegen','Thibaut Courtois','Fabinho'],
+      stats:[{l:'Reflekser',v:97},{l:'Positionering',v:88},{l:'Defensiv forståelse',v:76},{l:'Styrke',v:70},{l:'Kondition',v:72},{l:'Holdmentalitet',v:65}],
+      tier:'silver',
+      weights:{exp:.03,cond:.07,str:.07,duel:.03,styring:.08,taktik:.08,pos:.22,kreativ:.02,drib:.05,hold:.03,instinct:.00,finish:.00,reflex:.32}
+    },
+    snake: {
+      name:'Snake', emoji:'🐍',
+      longDesc:'Snake er spilleren, som modstanderne næsten aldrig kan få ordentligt fat i. Han bevæger sig flydende med bolden, skifter retning på et splitsekund og kan manøvrere gennem områder, hvor andre spillere ville miste bolden.',
+      pros:['Andrés Iniesta','Riyad Mahrez','Eden Hazard'],
+      stats:[{l:'Boldføring',v:97},{l:'Kreativitet',v:88},{l:'Positionering',v:74},{l:'Eksplosivitet',v:70},{l:'Offensiv styring',v:68},{l:'Kondition',v:65}],
+      tier:'gold',
+      weights:{exp:.05,cond:.05,str:.03,duel:.00,styring:.07,taktik:.02,pos:.08,kreativ:.24,drib:.38,hold:.02,instinct:.03,finish:.02,reflex:.01}
+    },
+    guardian: {
+      name:'Guardian', emoji:'🧤',
+      longDesc:'Guardian er spilleren, der altid er klar til at beskytte sine medspillere. Hvor andre fokuserer på sig selv, holder Guardian konstant øje med, hvem der har brug for hjælp. Han blokerer skud, lukker farlige rum og yder den ekstra defensive indsats, der kan afgøre kampen.',
+      pros:['John Terry','Claude Makélélé','Giorgio Chiellini'],
+      stats:[{l:'Holdmentalitet',v:97},{l:'Positionering',v:85},{l:'Defensiv forståelse',v:78},{l:'Styrke',v:72},{l:'Kondition',v:70},{l:'Duelmentalitet',v:68}],
+      tier:'silver',
+      weights:{exp:.03,cond:.10,str:.10,duel:.10,styring:.05,taktik:.10,pos:.22,kreativ:.00,drib:.02,hold:.28,instinct:.00,finish:.00,reflex:.00}
+    },
+    predator: {
+      name:'Predator', emoji:'🦅',
+      longDesc:'Predator er spilleren, der kan lugte en målchance, før den overhovedet opstår. Hvor andre venter på, at en mulighed opstår, er Predator allerede på vej. Han læser forsvarernes bevægelser, opdager små åbninger og placerer sig konstant, hvor han kan udgøre den største trussel.',
+      pros:['Erling Haaland','Gerd Müller','Ronaldo Nazario'],
+      stats:[{l:'Målinstinkt',v:97},{l:'Positionering',v:88},{l:'Eksplosivitet',v:72},{l:'Offensiv styring',v:68},{l:'Kreativitet',v:64},{l:'Boldføring',v:62}],
+      tier:'gold',
+      weights:{exp:.08,cond:.05,str:.03,duel:.00,styring:.07,taktik:.03,pos:.22,kreativ:.05,drib:.05,hold:.05,instinct:.35,finish:.02,reflex:.00}
+    },
+    sniper: {
+      name:'Sniper', emoji:'🎯',
+      longDesc:'Sniper er spilleren, der ikke behøver mange chancer for at score. Hans exceptionelle afslutningspræcision, tekniske kontrol og evne til at placere bolden præcis dér, hvor målmanden har sværest ved at nå den, gør ham til en dødelig afslutter.',
+      pros:['Harry Kane','Robert Lewandowski','Thomas Müller'],
+      stats:[{l:'Afslutning',v:97},{l:'Positionering',v:82},{l:'Offensiv styring',v:76},{l:'Målinstinkt',v:74},{l:'Boldføring',v:70},{l:'Kondition',v:65}],
+      tier:'gold',
+      weights:{exp:.05,cond:.05,str:.03,duel:.05,styring:.12,taktik:.05,pos:.12,kreativ:.05,drib:.07,hold:.03,instinct:.03,finish:.35,reflex:.00}
+    }
+  };
+
+  var IDENTITY_MAP = {
+    maestro:   { words:'KONTROL. RYTME. VISION.',          text:'Du kontrollerer kampen. Din exceptionelle spilforståelse og evne til at styre boldcirkulation gør dig til holdets hjerne.' },
+    ghost:     { words:'USYNLIG. TIMING. PRÆCIS.',         text:'Ingen ser dig — før det er for sent. Du bevæger dig intelligent ud af synsfeltet og dukker op præcis dér, det gør ondt.' },
+    rocket:    { words:'FART. EKSPLOSION. FRIHED.',        text:'Ingen kan følge dig. Ét skridt og kampen ændres — din eksplosive acceleration er dit vigtigste våben.' },
+    gladiator: { words:'KAMP. VILJE. DOMINANS.',           text:'Du elsker kampen. Din kompromisløse mentalitet og vilje til at kæmpe for hver eneste bold er uovertruffen.' },
+    magician:  { words:'KREATIVITET. IMPROVISATION. MAGI.',text:'Du skaber det ingen andre ser. Din ekstraordinære kreativitet og tekniske opfindsomhed gør dig til en joker ingen kan forberede sig på.' },
+    commander: { words:'ORDEN. OVERBLIK. LEDERSKAB.',      text:'Du skaber orden, når andre ser kaos. Din defensive spilforståelse og evne til at organisere er din absolutte styrke.' },
+    engine:    { words:'UDHOLDENHED. INDSATS. ALDRIG.',    text:'Du stopper aldrig. Din exceptionelle arbejdsindsats og kondition er holdets usynlige motor.' },
+    bulldozer: { words:'STYRKE. KRAFT. DOMINANS.',         text:'Du lader dig ikke flytte. Din exceptionelle fysiske styrke og balance gør dig til en magtfaktor modstanderne frygter.' },
+    spider:    { words:'RÆKKEVIDDE. REFLEKSER. KONTROL.',  text:'Du når bolde andre ikke kan nå. Din usædvanlige kombination af rækkevidde, reflekser og positionering er enestående.' },
+    snake:     { words:'SMIDIGHED. BALANCE. UFORUDSIGELIG.',text:'Du kan ikke holdes fast. Din flydende bevægelse med bolden og dine pludselige retningsskift gør dig umulig at følge.' },
+    guardian:  { words:'BESKYTTELSE. OFFERVILJE. HOLD.',   text:'Du beskytter holdet. Din exceptionelle defensive ansvarsfølelse og vilje til at sætte kroppen ind er din absolutte styrke.' },
+    predator:  { words:'INSTINKT. TIMING. MÅL.',           text:'Du lugter målene. Dit exceptionelle målscorerinstinkt og evne til at forudse chancerne er dit vigtigste våben.' },
+    sniper:    { words:'PRÆCISION. KONTROL. EFFEKTIVITET.',text:'Ét skud, ét mål. Din exceptionelle afslutningspræcision og tekniske kontrol gør dig til en dødelig afslutter.' }
+  };
+
+  var CHALLENGE_MAP = {
+    maestro:   'Lav 20 nøgleafleveringer der styrer kampens rytme i din næste kamp.',
+    ghost:     'Løb 10 løb bag forsvarslinjen og bliv fundet mindst 5 gange.',
+    rocket:    'Gennemfør 10 vellykkede dybdegående løb i åbent rum i din næste kamp.',
+    gladiator: 'Vind mindst 10 dueller i træning eller kamp denne uge.',
+    magician:  'Gennemfør 15 vellykkede driblinger eller kreative afleveringer i kamp.',
+    commander: 'Hold clean sheet i 3 på hinanden følgende træningsspil gennem din organisering.',
+    engine:    'Løb flest kilometer på holdet i din næste kamp.',
+    bulldozer: 'Vind 10 fysiske nærkampe og hold bolden under hårdt pres i 5 situationer.',
+    spider:    'Nå 5 bolde der virker umulige at nå og dæk 3 farlige angreb.',
+    snake:     'Gennemfør 15 vellykkede driblinger med retningsskift i kamp eller træning.',
+    guardian:  'Blokér 5 skud og dæk 5 farlige situationer for dine medspillere.',
+    predator:  'Score 3 mål på returbolde eller positioneringssituationer i træning.',
+    sniper:    'Score 5 mål med fokus på præcision frem for kraft i din næste træning.'
+  };
+
+  // ── SESSION DATA ──────────────────────────────────────────────────────────────
+  var stored = sessionStorage.getItem('fiq_quiz_result');
+  var qData  = stored ? JSON.parse(stored) : null;
+  var isLegacy = !qData || !qData.v || qData.v < 2 || !PLAYER_TYPES[qData.type];
+  var hasData  = !isLegacy;
+
+  if (isLegacy && qData) {
+    // Show retake banner for outdated quiz results
+    (function() {
+      var b = document.createElement('div');
+      b.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;background:#1a1a2e;border-bottom:2px solid #FF6B1A;padding:12px 16px;text-align:center;font-size:13px;color:rgba(255,255,255,0.85)';
+      b.innerHTML = '⚠️ Din quiz er taget med en ældre version af FootballIQ. <a href="index.html#quiz-page" style="color:#FF6B1A;font-weight:700;text-decoration:none">Tag den nye quiz →</a>';
+      document.body.prepend(b);
+    })();
+  }
+
+  var TYPE      = hasData ? qData.type                        : null;
+  var SC        = hasData ? qData.scores                      : null;
+  var MATCH_TYPE = hasData ? (qData.matchType || 'strong')    : null;
+  var RUNNER_UP  = hasData ? (qData.runnerUp  || '')          : null;
+
+  function calcOVR(type) {
+    if (!SC) return 0;
+    var w = PLAYER_TYPES[type].weights, o = 0;
+    ['exp','cond','str','duel','styring','taktik','pos','kreativ','drib','hold','instinct','finish','reflex'].forEach(function(d){ o += (SC[d]||0) * (w[d]||0); });
+    return Math.round(o);
+  }
+  // Radar: brug qData.radar (ny quiz) eller fallback for v:2 uden radar
+  var _isOldRadar = false;
+  var RADAR = null;
+  if (hasData) {
+    if (qData.radar && typeof qData.radar === 'object' && Object.keys(qData.radar).length >= 8) {
+      RADAR = qData.radar;
+    } else {
+      _isOldRadar = true;
+      RADAR = {
+        fart:   SC.exp||0,
+        cond:   SC.cond||0,
+        styr:   Math.max(SC.str||0, SC.duel||0),
+        offsty: SC.styring||0,
+        deffor: Math.max(SC.taktik||0, SC.hold||0),
+        krea:   Math.max(SC.kreativ||0, SC.drib||0),
+        pos:    Math.max(SC.pos||0, SC.reflex||0),
+        afsl:   Math.max(SC.finish||0, SC.instinct||0),
+      };
+    }
+  }
+
+  function displayStat(radarVal) { return Math.round(40 + (radarVal||0) * 0.35); }
+
+  var DNA_VALS = hasData && RADAR ? {
+    fart:   displayStat(RADAR.fart),
+    cond:   displayStat(RADAR.cond),
+    styr:   displayStat(RADAR.styr),
+    offsty: displayStat(RADAR.offsty),
+    deffor: displayStat(RADAR.deffor),
+    krea:   displayStat(RADAR.krea),
+    pos:    displayStat(RADAR.pos),
+    afsl:   displayStat(RADAR.afsl),
+  } : null;
+
+  var CARD_STATS = hasData && DNA_VALS ? [
+    { lbl:'PAC', val: DNA_VALS.fart },
+    { lbl:'SHO', val: DNA_VALS.afsl },
+    { lbl:'PAS', val: DNA_VALS.offsty },
+    { lbl:'DRI', val: DNA_VALS.krea },
+    { lbl:'DEF', val: DNA_VALS.deffor },
+    { lbl:'PHY', val: DNA_VALS.styr },
+  ] : null;
+  var OVR = hasData && DNA_VALS ? Math.round(
+    (DNA_VALS.fart + DNA_VALS.cond + DNA_VALS.styr + DNA_VALS.offsty +
+     DNA_VALS.deffor + DNA_VALS.krea + DNA_VALS.pos + DNA_VALS.afsl) / 8
+  ) : null;
+
+  if (OVR !== null && OVR > 64) {
+    console.error('[NLA] Start-OVR overstiger 64! OVR:', OVR, '— tjek computeRadarStats()');
+  }
+
+  var LEVEL_ORDER  = ['rookie','semi-pro','academy','elite','legend'];
+  var LEVEL_LABELS = { rookie:'Rookie', 'semi-pro':'Semi-Pro', academy:'Academy Star', elite:'Elite', legend:'Legend' };
+
+  function getLevel(ovr) {
+    if (ovr >= 85) return 'legend';
+    if (ovr >= 78) return 'elite';
+    if (ovr >= 70) return 'academy';
+    if (ovr >= 62) return 'semi-pro';
+    return 'rookie';
+  }
+  function getTier(ovr) {
+    if (ovr >= 90) return 'legend';
+    if (ovr >= 84) return 'elite';
+    if (ovr >= 75) return 'gold';
+    if (ovr >= 65) return 'silver';
+    return 'bronze';
+  }
+  var LEVEL = 'rookie';
+  var TIER  = 'bronze';
+  var TIER_BADGES = { bronze:'★ BRONZE', silver:'★ SILVER', gold:'★ GOLD', elite:'★ ELITE', legend:'👑 LEGEND' };
+
+  var tp        = hasData ? PLAYER_TYPES[TYPE]                                          : null;
+  var identity  = hasData ? (IDENTITY_MAP[TYPE]  || { words:'FYSIK. VÅBEN. STYRKE.', text:'' }) : null;
+  var challenge = hasData ? (CHALLENGE_MAP[TYPE] || 'Sæt et personligt mål og nå det i denne uge.') : null;
+
+  // Ingen-data tilstand: skjul arketype-indhold, vis "Tag quizzen"-CTA
+  if (!hasData) document.body.classList.add('nla-no-data');
+
+  // Old card bindings (null-guarded)
+  var _g;
+  if ((_g = document.getElementById('card-ovr')))        _g.textContent = hasData ? OVR : '?';
+  if ((_g = document.getElementById('card-pos')))        _g.textContent = hasData ? tp.emoji : '';
+  if ((_g = document.getElementById('card-emoji')))      _g.textContent = hasData ? tp.emoji : '';
+  if ((_g = document.getElementById('card-name')))       _g.textContent = hasData ? tp.name.toUpperCase() : 'DIN ARKETYPE';
+  if ((_g = document.getElementById('card-tagline')))    _g.textContent = hasData ? identity.words : '';
+  if ((_g = document.getElementById('card-stats-grid'))) _g.innerHTML = hasData ? CARD_STATS.map(function(s) {
+    return '<div><div class="card-stat-lbl">' + s.lbl + '</div><div class="card-stat-val">' + s.val + '</div></div>';
+  }).join('') : '';
+
+  // Apply all tier visuals via inline styles (no CSS class dependency)
+  setPreviewTier(TIER);
+
+  // Level progression (active step only when quiz taken)
+  var levelIdx  = LEVEL_ORDER.indexOf(LEVEL);
+  var fillPct   = levelIdx >= 0 ? (levelIdx / (LEVEL_ORDER.length - 1)) * 100 : 0;
+  var trackFill = document.getElementById('level-track-fill');
+  if (trackFill) trackFill.style.width = fillPct + '%';
+  if (hasData) {
+    document.querySelectorAll('.level-step').forEach(function(el) {
+      if (el.getAttribute('data-level') === LEVEL) el.classList.add('active');
+    });
+  }
+
+  if (hasData) {
+    // Bottom section
+    document.getElementById('bottom-emoji').textContent = tp.emoji;
+    document.getElementById('bottom-name').textContent  = tp.name;
+
+    // Role model avatars
+    var raEl = document.getElementById('rolemodel-avatars');
+    var avatarSVG = '<svg viewBox="0 0 40 50" width="38" height="48" style="filter:blur(1.5px)"><circle cx="20" cy="11" r="8" fill="rgba(140,70,200,0.75)"/><path d="M6,42 Q6,26 20,26 Q34,26 34,42" fill="rgba(140,70,200,0.75)"/></svg>';
+    raEl.innerHTML = tp.pros.map(function() {
+      return '<div class="rolemodel-avatar">' + avatarSVG + '<span class="avatar-lock">🔒</span></div>';
+    }).join('');
+  }
+
+  // ── DNA — 8 dimensioner (formler låste, kun visning ændret) ─────────────────
+  var DNA_META = [
+    { key:'fart',   name:'Fart',               color:'#f97316', icon:'⚡',
+      deps: ['exp'],
+      fn: function(s){ return s.exp||0; },
+      desc:'Din eksplosive acceleration og topfart i sprint.',
+      tip:'Arbejd med sprintøvelser over 10–30 m og reaktionstræning.' },
+    { key:'cond',   name:'Kondition',           color:'#10b981', icon:'💨',
+      deps: ['cond'],
+      fn: function(s){ return s.cond||0; },
+      desc:'Du holder intensiteten og motor-niveauet hele kampen.',
+      tip:'Intervaltræning og aerob kapacitet — korte intensive serier.' },
+    { key:'styr',   name:'Styrke',              color:'#ef4444', icon:'💪',
+      deps: ['str','duel'],
+      fn: function(s){ return Math.round((s.str||0)*0.7+(s.duel||0)*0.3); },
+      desc:'Din fysiske dominans i nærkampe og dueller.',
+      tip:'Styrketræning med funktionelle bevægelser og nærkampøvelser.' },
+    { key:'offsty', name:'Offensiv styring',    color:'#3b82f6', icon:'🧭',
+      deps: ['styring'],
+      fn: function(s){ return s.styring||0; },
+      desc:'Du dirigerer spillets tempo og sætter spillet op fra dybden.',
+      tip:'Øv beslutningshastighed — en-to-berøringspas under pres.' },
+    { key:'deffor', name:'Defensiv forståelse', color:'#8b5cf6', icon:'🧱',
+      deps: ['taktik','hold'],
+      fn: function(s){ return Math.round((s.taktik||0)*0.6+(s.hold||0)*0.4); },
+      desc:'Du ser faren, før den opstår, og positionerer holdet korrekt.',
+      tip:'Studér modstanderens løbsbaner og øv kompakt forsvarsspil.' },
+    { key:'krea',   name:'Kreativitet',         color:'#f59e0b', icon:'✨',
+      deps: ['kreativ','drib'],
+      fn: function(s){ return Math.round((s.kreativ||0)*0.5+(s.drib||0)*0.5); },
+      desc:'Du finder løsninger og handlinger ingen andre ser.',
+      tip:'Dribling og improvisationsøvelser i trange rum.' },
+    { key:'pos',    name:'Positionering',       color:'#06b6d4', icon:'📍',
+      deps: ['pos','reflex'],
+      fn: function(s){ return Math.round((s.pos||0)*0.6+(s.reflex||0)*0.4); },
+      desc:'Du er altid på det rigtige sted på det rigtige tidspunkt.',
+      tip:'Øv løbsbaner og timing uden bold — skab rum for dig selv.' },
+    { key:'afsl',   name:'Afslutning',          color:'#ec4899', icon:'🥅',
+      deps: ['finish','instinct'],
+      fn: function(s){ return Math.round((s.finish||0)*0.5+(s.instinct||0)*0.5); },
+      desc:'Dit instinkt og præcision i de afgørende øjeblikke.',
+      tip:'Afslutningsøvelser under tidspres og reaktionsskud.' },
+  ];
+
+  // DNA_VALS er beregnet fra RADAR ovenfor (før DNA_META)
+
+  // Interaktiv state
+  var _selectedDim = null;
+  // Auto-vælg dim med højeste værdi ved sideindlæsning
+  if (DNA_VALS) {
+    var _aBestKey = null, _aBestVal = -1;
+    DNA_META.forEach(function(d) {
+      var v = DNA_VALS[d.key];
+      if (v !== null && v !== undefined && v > _aBestVal) { _aBestVal = v; _aBestKey = d.key; }
+    });
+    if (_aBestKey) _selectedDim = _aBestKey;
+  }
+
+  function _dnaSelectDim(key) {
+    _selectedDim = (_selectedDim === key) ? null : key;
+    _renderDnaCards();
+    _renderRadar();
+    _renderExplain(true);
+  }
+
+  // SVG neon-ikoner (inline paths, attribute-farvet tynde linjer)
+  var _DNA_ICON_PATHS = {
+    fart:   'M13,2L4,14h6L8,22L20,10h-6Z',
+    cond:   'M2,10Q5.5,6 9,10Q12.5,14 16,10Q19.5,6 23,10 M2,15Q5.5,11 9,15Q12.5,19 16,15Q19.5,11 23,15',
+    styr:   'M5,12h14 M3,12a2,2,0,1,1,4,0a2,2,0,1,1,-4,0 M17,12a2,2,0,1,1,4,0a2,2,0,1,1,-4,0',
+    offsty: 'M12,4L20,12L12,20L4,12Z M12,8L16,12L12,16L8,12Z',
+    deffor: 'M12,3L20,7v5c0,5.5-3.9,8.5-8,9.5C8,20.5 4,17.5 4,12V7Z',
+    krea:   'M12,2v4 M12,18v4 M2,12h4 M18,12h4 M5.64,5.64l2.83,2.83 M15.54,15.54l2.83,2.83 M18.36,5.64l-2.83,2.83 M8.46,15.54l-2.83,2.83',
+    pos:    'M12,2C7.6,2 4,5.6 4,10c0,4.8 8,12 8,12s8-7.2 8-12C20,5.6 16.4,2 12,2Z M12,7.5a2.5,2.5,0,1,0,.001,0Z',
+    afsl:   'M3,7h18v10H3Z M8,7v10 M13,7v10 M3,10.5h18 M3,13.5h18'
+  };
+
+  function _dnaIconSvg(key, color, size) {
+    var p = _DNA_ICON_PATHS[key] || 'M12,12m-6,0a6,6,0,1,0,12,0a6,6,0,1,0,-12,0';
+    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24"' +
+      ' aria-hidden="true"><path d="' + p + '" fill="' + color + '" fill-opacity="0.88"' +
+      ' stroke="' + color + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+
+  // Render egenskabskort
+  function _renderDnaCards() {
+    var grid = document.getElementById('dna-grid');
+    if (!grid) return;
+    if (!DNA_VALS) {
+      grid.innerHTML = '<div class="dna-no-data">' +
+        '<p>Tag quizzen for at se din DNA-profil.</p>' +
+        '<a href="index.html#quiz-page" class="dna-no-data-link">Start quiz →</a></div>';
+      return;
+    }
+    grid.innerHTML = '<ul class="dna-card-ul">' + DNA_META.map(function(d) {
+      var v = DNA_VALS[d.key];
+      var disp = (v !== null && v !== undefined) ? v : '–';
+      var isSel = (_selectedDim === d.key);
+      var selAttr = isSel ? ' aria-pressed="true"' : ' aria-pressed="false"';
+      var selStyle = isSel
+        ? ' style="border-color:' + d.color + ';box-shadow:0 0 9px ' + d.color + '44"'
+        : '';
+      return '<li class="dna-card-li"><button class="dna-card" data-key="' + d.key + '"' +
+        selAttr + selStyle +
+        ' aria-label="' + d.name + ': ' + disp + '">' +
+        '<span class="dna-icon" aria-hidden="true">' + _dnaIconSvg(d.key, d.color, 22) + '</span>' +
+        '<span class="dna-card-info">' +
+          '<span class="dna-name">' + d.name + '</span>' +
+          '<span class="dna-val" style="color:' + d.color + '">' + disp + '</span>' +
+        '</span>' +
+        '</button></li>';
+    }).join('') + '</ul>';
+    // Events
+    grid.querySelectorAll('.dna-card').forEach(function(el) {
+      el.addEventListener('click', function() { _dnaSelectDim(el.dataset.key); });
+    });
+  }
+
+  // Render forklaringspanel
+  function _renderExplain(doScroll) {
+    var panel = document.getElementById('dna-explain');
+    var row   = document.getElementById('dna-insight-row');
+    if (!panel) return;
+    if (!_selectedDim || !DNA_VALS) {
+      if (row) row.setAttribute('hidden', '');
+      return;
+    }
+    var d = DNA_META.filter(function(x){ return x.key === _selectedDim; })[0];
+    if (!d) {
+      if (row) row.setAttribute('hidden', '');
+      return;
+    }
+    var v = DNA_VALS[d.key];
+    var disp = (v !== null && v !== undefined) ? v : '–';
+    panel.innerHTML =
+      '<div class="dna-explain-icon-col" style="background:' + d.color + '22">' +
+        _dnaIconSvg(d.key, d.color, 24) +
+      '</div>' +
+      '<div class="dna-explain-content">' +
+        '<p class="dna-explain-eyebrow">DIN VALGTE EGENSKAB</p>' +
+        '<p class="dna-explain-name" style="color:' + d.color + '">' + d.name +
+          ' <span class="dna-irow-val">&middot; ' + disp + '</span></p>' +
+        '<p class="dna-explain-body">' + d.desc + '</p>' +
+      '</div>';
+    if (row) {
+      row.removeAttribute('hidden');
+      if (doScroll) setTimeout(function() { row.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 40);
+    }
+  }
+
+  if (hasData) {
+    // Identitet
+    document.getElementById('identity-words').textContent = identity.words;
+    document.getElementById('identity-text').textContent  = identity.text;
+    // Challenge
+    document.getElementById('challenge-text').textContent = challenge;
+    document.getElementById('challenge-sub').textContent  = 'Personlig udfordring · ' + tp.name + ' · 7 dage';
+
+    // Match quality notice
+    (function() {
+      var rp = RUNNER_UP && PLAYER_TYPES[RUNNER_UP] ? PLAYER_TYPES[RUNNER_UP] : null;
+      var msg = '';
+      if (MATCH_TYPE === 'dual-tie') msg = 'Identisk score — du passer til ' + tp.name + ' ' + tp.emoji + (rp ? ' og ' + rp.name + ' ' + rp.emoji : '') + ' i lige grad.';
+      else if (MATCH_TYPE === 'dual') msg = rp ? 'Du balancerer mellem ' + tp.name + ' ' + tp.emoji + ' og ' + rp.name + ' ' + rp.emoji + '.' : '';
+      else if (MATCH_TYPE === 'broad') msg = 'Din profil er bred og passer til flere arketyper — en avanceret quiz kan give en mere præcis analyse.';
+      else if (MATCH_TYPE === 'reservation') msg = rp ? 'Tæt match — der er ligheder med ' + rp.name + ' ' + rp.emoji + '.' : '';
+      if (!msg) return;
+      var descEl = document.getElementById('player-desc');
+      if (!descEl) return;
+      var note = document.createElement('p');
+      note.className = 'match-quality-note';
+      note.textContent = msg;
+      descEl.after(note);
+    })();
+
+    // Player description — short sentence in panel, full text in popup dialog
+    (function() {
+      var DESC = tp.longDesc;
+      var el   = document.getElementById('player-desc');
+      var btn  = document.getElementById('desc-expand-btn');
+      if (!el) return;
+
+      var dotIdx    = DESC.indexOf('. ');
+      var shortDesc = dotIdx > 0 ? DESC.slice(0, dotIdx + 1) : DESC;
+      var restDesc  = dotIdx > 0 ? DESC.slice(dotIdx + 2)   : '';
+
+      el.textContent = shortDesc;
+      el.style.cssText = 'text-decoration:none !important;background:none !important';
+
+      // Guard against external mutation (MutationObserver kept for safety)
+      var obs = new MutationObserver(function() {
+        if (el.children.length > 0 || el.textContent !== shortDesc) el.textContent = shortDesc;
+      });
+      obs.observe(el, { childList: true, subtree: true, characterData: true });
+
+      if (!restDesc || !btn) return;
+
+      // Dialog is later in the DOM than this script block, so use lazy lookup at call time.
+      var _dialogReady = false;
+      function _initDialog() {
+        if (_dialogReady) return;
+        var dialog = document.getElementById('archetype-dialog');
+        if (!dialog) return;
+        _dialogReady = true;
+        var dClose = document.getElementById('archetype-dialog-close');
+        var dEmoji = document.getElementById('dialog-emoji');
+        var dTitle = document.getElementById('dialog-title');
+        var dDesc  = document.getElementById('dialog-desc');
+        if (dEmoji) dEmoji.textContent = tp.emoji || '';
+        if (dTitle) dTitle.textContent = (tp.name || '').toUpperCase();
+        if (dDesc)  dDesc.textContent  = DESC;
+
+        function closeDialog() {
+          if (!dialog.open) return;
+          dialog.close();
+          document.body.classList.remove('dialog-open');
+          btn.focus();
+        }
+        if (dClose) dClose.addEventListener('click', closeDialog);
+        dialog.addEventListener('close', function() {
+          document.body.classList.remove('dialog-open');
+          btn.focus();
+        });
+        dialog.addEventListener('click', function(e) {
+          if (e.target === dialog) closeDialog();
+        });
+      }
+
+      function openDialog() {
+        _initDialog();
+        var dialog = document.getElementById('archetype-dialog');
+        if (!dialog) return;
+        dialog.showModal();
+        document.body.classList.add('dialog-open');
+        var dClose = document.getElementById('archetype-dialog-close');
+        if (dClose) dClose.focus();
+      }
+
+      btn.hidden = false;
+      btn.textContent = 'Læs mere ▾';
+      btn.setAttribute('aria-haspopup', 'dialog');
+      btn.addEventListener('click', openDialog);
+    })();
+  }
+
+  // ── RADAR CHART (8-akset, farvet, interaktiv) ────────────────────────────────
+  function _renderRadar() {
+    var wrap = document.getElementById('radar-svg-wrap');
+    if (!wrap) return;
+    // R reduceret (polygon mindre) → mere plads til labels.
+    // labelR og fontstørrelser justeret for min 13 px renderet ved 360 px viewport.
+    var W = 440, H = 440, cx = 220, cy = 220, R = 105, labelR = 152, hitR = 32;
+    var n = DNA_META.length;
+    function angle(i) { return (i / n) * 2 * Math.PI - Math.PI / 2; }
+    function pt(i, r) { var a = angle(i); return { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r }; }
+    function polyPts(r) {
+      return DNA_META.map(function(_, i){ var p=pt(i,r); return p.x.toFixed(1)+','+p.y.toFixed(1); }).join(' ');
+    }
+    var gridStroke = 'rgba(255,255,255,0.18)';
+    var isLM = document.body.classList.contains('light');
+    var vigR = labelR + 43; // 195 — dækker labels-zonen
+    var va = isLM ? ['0.80','0.60','0.36','0.12'] : ['0.75','0.55','0.30','0.08'];
+    var svg =
+      '<defs>' +
+        '<radialGradient id="rPF" cx="'+cx+'" cy="'+cy+'" r="'+R+'" gradientUnits="userSpaceOnUse">' +
+          '<stop offset="0%" stop-color="rgba(255,90,0,0.28)"/>' +
+          '<stop offset="100%" stop-color="rgba(200,40,0,0.09)"/>' +
+        '</radialGradient>' +
+        /* Glød-filter: diffus ydre glød (bruges til glow-laget bag kanten) */
+        '<filter id="rOG" x="-80%" y="-80%" width="260%" height="260%">' +
+          '<feGaussianBlur in="SourceGraphic" stdDeviation="11" result="b"/>' +
+        '</filter>' +
+        /* Punktglød: diffus glød for punkter */
+        '<filter id="rDG" x="-150%" y="-150%" width="400%" height="400%">' +
+          '<feGaussianBlur in="SourceGraphic" stdDeviation="4" result="b"/>' +
+          '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>' +
+        '</filter>' +
+        /* Punktglød stærk: for aktive punkter */
+        '<filter id="rAG" x="-200%" y="-200%" width="500%" height="500%">' +
+          '<feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/>' +
+          '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>' +
+        '</filter>' +
+        '<radialGradient id="rVG" cx="'+cx+'" cy="'+cy+'" r="'+vigR+'" gradientUnits="userSpaceOnUse">' +
+          '<stop offset="0%"   stop-color="rgba(5,8,22,'+va[0]+')"/>' +
+          '<stop offset="50%"  stop-color="rgba(5,8,22,'+va[1]+')"/>' +
+          '<stop offset="72%"  stop-color="rgba(5,8,22,'+va[2]+')"/>' +
+          '<stop offset="90%"  stop-color="rgba(5,8,22,'+va[3]+')"/>' +
+          '<stop offset="100%" stop-color="rgba(5,8,22,0)"/>' +
+        '</radialGradient>' +
+        /* Tekst drop-shadow: skarp retningsbestemt skygge bag labels og tal */
+        '<filter id="tSH" x="-20%" y="-20%" width="140%" height="140%">' +
+          '<feDropShadow dx="0" dy="1.0" stdDeviation="1.2" flood-color="#000" flood-opacity="0.88"/>' +
+        '</filter>' +
+      '</defs>';
+    // Mørk blød vignette bag radaren (dækker gitter + labels)
+    svg += '<circle cx="'+cx+'" cy="'+cy+'" r="'+vigR+'" fill="url(#rVG)"/>';
+    // Lysegrå halvgennemsigtig fyld bag gitteret
+    svg += '<polygon points="'+polyPts(R)+'" fill="rgba(200,205,215,0.12)"/>';
+    // Gitter: 4 ringe (neutral grå)
+    [0.25,0.5,0.75,1.0].forEach(function(s){
+      svg += '<polygon points="'+polyPts(R*s)+'" fill="none" stroke="'+gridStroke+
+        '" stroke-width="'+(s===1.0?1.0:0.7)+'"/>';
+    });
+    // Akser: tegnes FØR polygonen — polygon dækker indersiden, akser synlige uden for
+    for (var ai = 0; ai < n/2; ai++) {
+      var p1 = pt(ai, R), p2 = pt(ai + n/2, R);
+      var ax1 = p1.x.toFixed(1), ay1 = p1.y.toFixed(1), ax2 = p2.x.toFixed(1), ay2 = p2.y.toFixed(1);
+      svg += '<line x1="'+ax1+'" y1="'+ay1+'" x2="'+ax2+'" y2="'+ay2+
+        '" stroke="rgba(255,255,255,0.25)" stroke-width="1.0"/>';
+    }
+    // Dataflade
+    if (DNA_VALS) {
+      var dataPts = DNA_META.map(function(d,i){
+        var v = (DNA_VALS[d.key] !== null && DNA_VALS[d.key] !== undefined) ? DNA_VALS[d.key] : 0;
+        var p=pt(i, Math.max(0,(v-30)/70)*R); return p.x.toFixed(1)+','+p.y.toFixed(1);
+      }).join(' ');
+      // Lag 1: diffus ydre glød (bag kanten)
+      svg += '<polygon points="'+dataPts+'" fill="none" stroke="rgba(255,130,10,0.92)"' +
+        ' stroke-width="14" stroke-linejoin="round" filter="url(#rOG)"/>';
+      // Lag 2: udfyldt gradient-flade
+      svg += '<polygon points="'+dataPts+'" fill="url(#rPF)" stroke="none"/>';
+      // Lag 3: skarp lysende orange kant (aldrig sløret — ingen filter)
+      svg += '<polygon points="'+dataPts+'" fill="none" stroke="rgba(255,118,10,1.0)"' +
+        ' stroke-width="2.8" stroke-linejoin="round"/>';
+      // Inaktive punkter: lys orange midte med glød
+      DNA_META.forEach(function(d,i){
+        if (_selectedDim === d.key) return;
+        var v = (DNA_VALS[d.key] !== null && DNA_VALS[d.key] !== undefined) ? DNA_VALS[d.key] : 0;
+        var p = pt(i, Math.max(0,(v-30)/70)*R);
+        svg += '<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="6" fill="rgba(255,140,40,0.55)" filter="url(#rDG)"/>';
+        svg += '<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="3.5" fill="#FFD080"/>';
+      });
+      // Aktivt punkt: glødring + stor fyldt prik i attributfarven
+      DNA_META.forEach(function(d,i){
+        if (_selectedDim !== d.key) return;
+        var v = (DNA_VALS[d.key] !== null && DNA_VALS[d.key] !== undefined) ? DNA_VALS[d.key] : 0;
+        var p = pt(i, Math.max(0,(v-30)/70)*R);
+        svg += '<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+
+          '" r="14" fill="none" stroke="'+d.color+'" stroke-width="2" opacity="0.55"/>';
+        svg += '<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+
+          '" r="7" fill="'+d.color+'" filter="url(#rAG)"/>';
+        svg += '<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="4" fill="#fff" opacity="0.75"/>';
+      });
+    }
+    // Labels: ikon + UPPERCASE navn + hvid værdi
+    var ICON_SIZE = 20, GAP = 4, LH_NAME = 16, LH_VAL = 22;
+    var ICON_SCALE = ICON_SIZE / 24;
+    var ICON_SW = (1.8 / ICON_SCALE).toFixed(2);
+    var labelFill = 'rgba(255,255,255,0.97)';
+    var SHADOW    = ' filter="url(#tSH)"';
+    var VALSHADOW = ' filter="url(#tSH)"';
+    DNA_META.forEach(function(d,i){
+      var lp       = pt(i, labelR);
+      var isActive = (_selectedDim === d.key);
+      var parts    = d.name.toUpperCase().split(' ');
+      var nLines   = parts.length;
+      var FONT     = 'font-family="Barlow Condensed,Arial Narrow,Arial,sans-serif" font-weight="600"';
+      var totalH   = ICON_SIZE + GAP + nLines * LH_NAME + GAP + LH_VAL;
+      var topY     = lp.y - totalH / 2;
+      // Subtil glød i attributfarven bag ikon (ingen synlig ring eller mørk cirkel)
+      var iconCx = lp.x.toFixed(1), iconCy = (topY + ICON_SIZE / 2).toFixed(1);
+      var bgR = (ICON_SIZE * 0.54).toFixed(1);
+      svg += '<circle cx="'+iconCx+'" cy="'+iconCy+'" r="'+bgR+'" fill="'+d.color+'" opacity="0.22" filter="url(#rDG)"/>';
+      // SVG-ikon: udfyldt form i attributfarven
+      var iconPath = _DNA_ICON_PATHS[d.key] || 'M12,12m-6,0a6,6,0,1,0,12,0a6,6,0,1,0,-12,0';
+      svg += '<g transform="translate('+(lp.x - ICON_SIZE/2).toFixed(1)+','+topY.toFixed(1)+') scale('+ICON_SCALE.toFixed(4)+')">' +
+        '<path d="'+iconPath+'" fill="'+d.color+'" fill-opacity="0.90" stroke="'+d.color+'" stroke-width="'+ICON_SW+'" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '</g>';
+      // Navn (UPPERCASE, 16 px SVG ≈ 12 px renderet ved 390 px)
+      var nameY0 = topY + ICON_SIZE + GAP + LH_NAME;
+      var fSize  = isActive ? '17' : '16';
+      svg += '<text text-anchor="middle" fill="'+labelFill+'" font-size="'+fSize+'" letter-spacing="1.5" '+FONT+SHADOW+'>';
+      parts.forEach(function(word, wi) {
+        var yAttr = wi === 0 ? 'y="'+nameY0.toFixed(1)+'"' : 'dy="'+LH_NAME+'"';
+        svg += '<tspan x="'+lp.x.toFixed(1)+'" '+yAttr+'>'+word+'</tspan>';
+      });
+      svg += '</text>';
+      // Værdi (22 px i SVG ≈ 16 px renderet ved 360 px)
+      var dispVal = DNA_VALS ? (DNA_VALS[d.key] !== null && DNA_VALS[d.key] !== undefined ? DNA_VALS[d.key] : '–') : '';
+      if (dispVal !== '') {
+        var valY = topY + ICON_SIZE + GAP + nLines * LH_NAME + GAP + LH_VAL;
+        svg += '<text x="'+lp.x.toFixed(1)+'" y="'+valY.toFixed(1)+'"' +
+          ' text-anchor="middle" fill="'+labelFill+'" font-size="22" font-weight="600" '+FONT+VALSHADOW+'>'+dispVal+'</text>';
+      }
+      // Hit-area (transparent cirkel, ≥44 px touch-diameter)
+      svg += '<circle class="dna-radar-hit" cx="'+lp.x.toFixed(1)+'" cy="'+lp.y.toFixed(1)+
+        '" r="'+hitR+'" fill="transparent" tabindex="0" role="button"'+
+        ' aria-label="'+d.name+(DNA_VALS ? ': '+(DNA_VALS[d.key]!==null&&DNA_VALS[d.key]!==undefined?DNA_VALS[d.key]:'–') : '')+'"'+
+        ' data-key="'+d.key+'" style="cursor:pointer"/>';
+    });
+    wrap.innerHTML = '<svg viewBox="0 0 '+W+' '+H+'" width="100%" overflow="visible" style="display:block" role="presentation">'+svg+'</svg>';
+    // Events på hit-areas
+    wrap.querySelectorAll('.dna-radar-hit').forEach(function(el){
+      el.addEventListener('click', function(){ _dnaSelectDim(el.getAttribute('data-key')); });
+      el.addEventListener('keydown', function(e){
+        if (e.key==='Enter'||e.key===' '){ e.preventDefault(); _dnaSelectDim(el.getAttribute('data-key')); }
+      });
+    });
+  }
+
+  // ── Feedback ─────────────────────────────────────────────────────────────────
+  (function() {
+    var DNA_FB_KEY = 'NLA-DNA-feedback';
+    var btns = document.querySelectorAll('.dna-fb-btn');
+    var noteWrap = document.getElementById('dna-feedback-note');
+    var saveBtn  = document.getElementById('dna-feedback-save');
+    var confirm  = document.getElementById('dna-feedback-confirm');
+    var textarea = document.getElementById('dna-feedback-text');
+    var currentVal = null;
+    // Restore previous answer
+    try {
+      var prev = JSON.parse(localStorage.getItem(DNA_FB_KEY)||'{}');
+      if (prev.val) {
+        currentVal = prev.val;
+        btns.forEach(function(b){ if(b.dataset.val===prev.val) b.setAttribute('aria-pressed','true'); });
+        if (prev.val==='partly'||prev.val==='no') {
+          noteWrap.hidden = false;
+          if (prev.note && textarea) textarea.value = prev.note;
+        }
+      }
+    } catch(e){}
+    btns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        currentVal = btn.dataset.val;
+        btns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+        btn.setAttribute('aria-pressed','true');
+        noteWrap.hidden = !(currentVal==='partly'||currentVal==='no');
+        confirm.hidden = true;
+        // Auto-gem Ja-svar straks
+        if (currentVal==='yes') { _saveFeedback(currentVal,''); }
+      });
+    });
+    if (saveBtn) saveBtn.addEventListener('click', function(){
+      _saveFeedback(currentVal, textarea ? textarea.value.trim() : '');
+    });
+    function _saveFeedback(val, note) {
+      if (!val) return;
+      try {
+        var today = new Date().toISOString().slice(0,10);
+        localStorage.setItem(DNA_FB_KEY, JSON.stringify({
+          val:val, note:note||'', type:TYPE, date:today
+        }));
+      } catch(e){}
+      confirm.hidden = false;
+    }
+  })();
+
+  // ── Del mit DNA (canvas-download) ────────────────────────────────────────────
+  (function() {
+    var shareBtn = document.getElementById('dna-share');
+    if (!shareBtn) return;
+    if (!DNA_VALS) { shareBtn.disabled = true; shareBtn.setAttribute('aria-disabled','true'); shareBtn.textContent = 'Ingen data at dele'; return; }
+    shareBtn.addEventListener('click', function(){
+      var canvas = document.createElement('canvas');
+      canvas.width = 480; canvas.height = 320;
+      var ctx = canvas.getContext('2d');
+      // Baggrund
+      ctx.fillStyle = '#0b0f1a';
+      ctx.fillRect(0,0,480,320);
+      // Titel
+      ctx.fillStyle = '#ff6a00'; ctx.font = 'bold 13px "Arial Narrow",Arial,sans-serif';
+      ctx.textAlign = 'center'; ctx.fillText('NLA PLAYER DNA', 240, 30);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 22px "Arial Narrow",Arial,sans-serif';
+      ctx.fillText(tp.name.toUpperCase(), 240, 58);
+      // 8 dimensioner: 4+4
+      ctx.textAlign = 'left'; ctx.font = '12px Arial,sans-serif';
+      var cols = [[0,1,2,3],[4,5,6,7]];
+      cols.forEach(function(idxs, ci){
+        idxs.forEach(function(idx, ri){
+          var d = DNA_META[idx];
+          var v = (DNA_VALS[d.key]!==null&&DNA_VALS[d.key]!==undefined)?DNA_VALS[d.key]:'–';
+          var x = 30 + ci*230, y = 90 + ri*52;
+          ctx.fillStyle = d.color; ctx.font = 'bold 24px Arial,sans-serif';
+          ctx.fillText(String(v), x, y+22);
+          ctx.fillStyle = 'rgba(255,255,255,0.65)'; ctx.font = '11px Arial,sans-serif';
+          ctx.fillText(d.name, x, y+38);
+        });
+      });
+      ctx.fillStyle = 'rgba(255,255,255,0.28)'; ctx.font = '10px Arial,sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('nextlevelacademy.dk', 240, 308);
+      // Del eller download
+      canvas.toBlob(function(blob){
+        var file = new File([blob],'mit-dna.png',{type:'image/png'});
+        if (navigator.share && navigator.canShare && navigator.canShare({files:[file]})) {
+          navigator.share({files:[file], title:'Mit fodbold-DNA'}).catch(function(){});
+        } else {
+          var a=document.createElement('a'); a.download='mit-dna.png';
+          a.href=URL.createObjectURL(blob); a.click();
+          setTimeout(function(){ URL.revokeObjectURL(a.href); },5000);
+        }
+      },'image/png');
+    });
+  })();
+
+  // ── Initial render ────────────────────────────────────────────────────────────
+  _renderDnaCards();
+  _renderRadar();
+  _renderExplain(false);
+
+  if (hasData) {
+    var _qsn = document.getElementById('dna-quiz-style-note');
+    if (_qsn) _qsn.removeAttribute('hidden');
+    if (_isOldRadar) {
+      var _orn = document.getElementById('dna-old-radar-note');
+      if (_orn) _orn.removeAttribute('hidden');
+    }
+  }
+
+  // ── MOBILE NAV ────────────────────────────────────────────────────────────────
+  function toggleMobileNav(e) {
+    e.stopPropagation();
+    document.getElementById('nav-hamburger').classList.toggle('open');
+    document.getElementById('nav-drawer').classList.toggle('open');
+  }
+  function closeMobileNav() {
+    document.getElementById('nav-hamburger').classList.remove('open');
+    document.getElementById('nav-drawer').classList.remove('open');
+  }
+  document.addEventListener('click', closeMobileNav);
+
+  function toggleTheme() {
+    const isLight = document.body.classList.toggle('light');
+    localStorage.setItem('fiq_theme', isLight ? 'light' : 'dark');
+    const btn = document.getElementById('theme-toggle');
+    if (btn) {
+      btn.textContent = isLight ? '☀️' : '🌙';
+      btn.setAttribute('aria-label', isLight ? 'Skift til mørkt tema' : 'Skift til lyst tema');
+      btn.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+    }
+    if (typeof _renderRadar === 'function') _renderRadar();
+  }
+  (function initTheme() {
+    const saved = localStorage.getItem('fiq_theme');
+    const hour  = new Date().getHours();
+    const preferLight = saved ? saved === 'light' : (hour >= 6 && hour < 20);
+    if (preferLight) document.body.classList.add('light');
+    const btn = document.getElementById('theme-toggle');
+    if (btn) {
+      btn.textContent = preferLight ? '☀️' : '🌙';
+      btn.setAttribute('aria-label', preferLight ? 'Skift til mørkt tema' : 'Skift til lyst tema');
+      btn.setAttribute('aria-pressed', preferLight ? 'true' : 'false');
+    }
+    if (preferLight && typeof _renderRadar === 'function') _renderRadar();
+  })();
+
+  document.addEventListener('DOMContentLoaded', function() {
+    if (window.setPreviewTier && typeof TIER !== 'undefined') {
+      window.setPreviewTier(TIER);
+    }
+  });
+</script>
+<script>
+/* ============================================================
+   FOOTBALLIQ — Kortdata fra sessionStorage
+   Tier-thresholds: bronze<65, silver 65-74,
+   gold 75-83, elite 84-89, legend 90+
+   ============================================================ */
+(function initCard() {
+  var card = document.getElementById('playerCard');
+  if (!card) return;
+
+  /* Brug de allerede beregnede globale variable fra quizscriptet ovenfor.
+     OVR, TIER, CARD_STATS, tp og identity er sat af det foregående <script>-blok. */
+  var noData  = (typeof hasData !== 'undefined') && !hasData;
+  var tier    = noData ? 'bronze' : ((typeof TIER !== 'undefined' && TIER) ? TIER : 'bronze');
+  var ovr     = noData ? '?' : ((typeof OVR !== 'undefined' && OVR !== null) ? OVR : '?');
+  var emoji   = (!noData && typeof tp !== 'undefined' && tp && tp.emoji) ? tp.emoji + ' ' : '';
+  var name    = noData ? 'DIN ARKETYPE' : (emoji + ((typeof tp !== 'undefined' && tp && tp.name) ? tp.name.toUpperCase() : 'SPILLER'));
+  var pos     = noData ? '' : ((typeof tp !== 'undefined' && tp && tp.emoji) ? tp.emoji : '?');
+  var tagline = (!noData && typeof identity !== 'undefined' && identity && identity.words) ? identity.words : '';
+  var stats   = noData ? null : ((typeof CARD_STATS !== 'undefined') ? CARD_STATS : null);
+
+  var TIER_LABELS = { bronze:'BRONZE', silver:'SILVER', gold:'GOLD', elite:'ELITE', legend:'LEGEND' };
+
+  card.setAttribute('data-tier', tier);
+
+  function el(id) { return document.getElementById(id); }
+  if (el('cardOvr'))     el('cardOvr').textContent     = ovr;
+  if (el('cardPos'))     el('cardPos').textContent     = pos;
+  if (el('cardName'))  {
+    el('cardName').textContent = name;
+    function fitCardName() {
+      var nameEl = el('cardName');
+      if (!nameEl) return;
+      var wrap = nameEl.parentElement;
+      if (!wrap) return;
+      var maxW = wrap.offsetWidth;
+      if (!maxW) { requestAnimationFrame(fitCardName); return; }
+      nameEl.style.fontSize = '';
+      var fs = parseFloat(window.getComputedStyle(nameEl).fontSize);
+      var steps = 0;
+      while (nameEl.scrollWidth > maxW && fs > 8 && steps < 40) {
+        fs -= 0.5;
+        nameEl.style.fontSize = fs + 'px';
+        steps++;
+      }
+    }
+    requestAnimationFrame(fitCardName);
+  }
+  if (el('cardTagline')) el('cardTagline').textContent = tagline;
+  if (el('tierBadge'))   el('tierBadge').textContent   = TIER_LABELS[tier] || tier.toUpperCase();
+
+  /* Stats — CARD_STATS format: [{val:82, lbl:"PAC"}, ...] (6 elementer) */
+  if (Array.isArray(stats) && stats.length >= 6) {
+    for (var i = 1; i <= 6; i++) {
+      var sv = el('s' + i + 'v'), sl = el('s' + i + 'l');
+      if (sv) sv.textContent = stats[i-1].val;
+      if (sl) sl.textContent = stats[i-1].lbl;
+    }
+  } else if (noData) {
+    var DEFAULT_LBLS = ['PAC','SHO','PAS','DRI','DEF','PHY'];
+    for (var j = 1; j <= 6; j++) {
+      var sv2 = el('s' + j + 'v'), sl2 = el('s' + j + 'l');
+      if (sv2) sv2.textContent = '—';
+      if (sl2) sl2.textContent = DEFAULT_LBLS[j-1];
+    }
+  }
+
+  /* Intro-animation — ends at CSS target so inline style can be cleared without a jump */
+  var _isMobile = window.innerWidth <= 599;
+  var _endTransform = _isMobile ? 'scale(0.82) translateY(0)' : 'scale(1) translateY(0)';
+  Object.assign(card.style, {
+    opacity: '0',
+    transform: 'scale(0.82) translateY(24px)',
+    transition: 'none'
+  });
+  requestAnimationFrame(function() {
+    requestAnimationFrame(function() {
+      Object.assign(card.style, {
+        opacity: '1',
+        transform: _endTransform,
+        transition: 'opacity .55s ease, transform .55s cubic-bezier(0.34,1.56,0.64,1)'
+      });
+      setTimeout(function() {
+        card.style.transform = '';
+        card.style.transition = '';
+      }, 650);
+    });
+  });
+})();
+</script>
+<script>
+(function restoreSession() {
+  try {
+    var session = JSON.parse(localStorage.getItem('fiq_session') || 'null');
+    if (!session) return;
+    var initials = (session.name || 'U').split(' ').map(function(w){return w[0];}).join('').slice(0,2).toUpperCase();
+    var firstName = (session.name || 'Bruger').split(' ')[0];
+    var pill = '<div style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,0.07);font-size:14px;color:var(--text,#f0f0f5);">'
+      + '<div style="width:30px;height:30px;border-radius:50%;background:var(--accent,#ff5c1a);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;">' + initials + '</div>'
+      + '<span>' + firstName + '</span>'
+      + '<a href="index.html" style="margin-left:6px;font-size:12px;color:var(--muted,#8888a0);text-decoration:none;">Log ud</a>'
+      + '</div>';
+    var area = document.getElementById('nav-auth-area');
+    if (area) area.innerHTML = pill;
+    var mobArea = document.getElementById('mob-auth-area');
+    if (mobArea) mobArea.innerHTML = '<a href="index.html" style="display:block;width:100%;text-align:center;padding:9px 12px;background:var(--accent,#ff5c1a);color:#fff;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;">Log ud</a>';
+  } catch(e) {}
+})();
+</script>
+
+<!-- Archetype description popup -->
+<dialog id="archetype-dialog" class="archetype-dialog" aria-modal="true" aria-labelledby="dialog-title">
+  <div class="archetype-dialog-inner">
+    <button class="archetype-dialog-close" id="archetype-dialog-close" aria-label="Luk">✕</button>
+    <div class="archetype-dialog-type-row">
+      <span id="dialog-emoji" class="archetype-dialog-emoji"></span>
+      <span id="dialog-title" class="archetype-dialog-name"></span>
+    </div>
+    <p id="dialog-desc" class="archetype-dialog-desc"></p>
+  </div>
+</dialog>
+
+<!-- Helper SVG: skjold clip-path til .card-bg-effects -->
+<svg id="nla-shield-defs" aria-hidden="true" focusable="false"
+     style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none">
+  <defs>
+    <clipPath id="nla-shield-clip" clipPathUnits="objectBoundingBox">
+      <path d="M .500 .062 L .800 .156 C .823 .163 .834 .176 .834 .197 L .834 .789 C .824 .874 .719 .930 .519 .959 L .500 .978 L .478 .959 C .151 .863 .262 .921 .145 .785 L .145 .197 C .148 .175 .160 .162 .182 .156 Z"/>
+    </clipPath>
+  </defs>
+</svg>
+
+</body>
+</html>
